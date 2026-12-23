@@ -1,0 +1,56 @@
+name: Update the website
+
+on:
+  schedule:
+    - cron: '23 */3 * * *'   # every three hours
+  workflow_dispatch:          # the "Run workflow" button
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: website
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Look for new classes
+        id: look
+        continue-on-error: true
+        run: node updater/run.mjs
+      - name: Save what was added
+        run: |
+          git config user.name "Website updater"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || (git commit -m "New classes" && git push)
+      - name: Ask for a check when a title was unclear
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -f "$RUNNER_TEMP/check.md" ]; then gh issue create --title "Please check a new class" --body-file "$RUNNER_TEMP/check.md" --assignee "$GITHUB_REPOSITORY_OWNER" || true; fi
+      - name: Prepare the website
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - name: Publish the website
+        id: pages
+        uses: actions/deploy-pages@v5
+      - name: Report a source that could not be reached
+        if: steps.look.outcome == 'failure'
+        run: echo "See the step 'Look for new classes' above." && exit 1
