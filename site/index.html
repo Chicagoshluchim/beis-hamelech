@@ -45,6 +45,8 @@ a{color:inherit;text-decoration:none}button,input,textarea{font:inherit;color:in
 .sl,.askb:not(.cs){position:relative}.sl::after,.askb:not(.cs)::after{content:"";position:absolute;inset:12px;border:3px double #E4C27C80;pointer-events:none}
 .mt i.m{color:#76500F}.top{border-bottom:3px double #C9A255}
 .pill.nk{background:var(--ink);color:#FCFAF6;border-color:var(--ink)}.pill.nk:hover{background:transparent;color:var(--ink)}
+/* Phones: search and menu buttons at the top, and the menu opens from the side */
+.mb,#nx,.top nav .hm{display:none}
 /* One slide for each swipe */
 .sl{scroll-snap-stop:always}.scr{overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom}
 /* Sichos */
@@ -54,7 +56,7 @@ a{color:inherit;text-decoration:none}button,input,textarea{font:inherit;color:in
 @media(max-width:560px){.tl.ch.lsk{grid-template-columns:repeat(3,minmax(0,1fr))}.tl.ch.lsk .t{padding:16px 12px}.tl.ch.lsk .t i{font-size:42px}.tl.ch.lsk .t b{font-size:16.5px;margin-top:8px}}
 @media(min-width:861px) and (max-width:1180px){.top nav{gap:20px}.top nav a{font-size:15.5px}.top input{width:130px}.top input:focus{width:150px}}
 </style>
-<header class="top"><div class="w"><a class="logo" href="#home">Beis HaMelech</a><nav aria-label="Main" id="nav"><a href="#rambam">Rambam</a><a href="#maamarim">Maamarim</a><a href="#sichos">Sichos</a><a href="#seforim">Seforim</a><a href="#gemara">Gemara<span class="x">&nbsp;&amp; Halacha</span></a><a href="#ask">Ask<span class="x">&nbsp;the Rav</span></a></nav><input id="q" type="search" placeholder="Search" aria-label="Search all classes"></div></header>
+<header class="top"><div class="w"><a class="logo" href="#home">Beis HaMelech</a><div class="mb"><button id="sb" aria-label="Search" aria-expanded="false" aria-controls="q"><svg viewBox="0 0 24 24"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.1l4.8 4.8-1.4 1.4-4.8-4.8A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></svg></button><button id="mb" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M3 5.5h18v2H3zM3 11h18v2H3zM3 16.5h18v2H3z"/></svg></button></div><div id="nbg" hidden></div><nav aria-label="Main" id="nav"><button id="nx" aria-label="Close menu"><svg viewBox="0 0 24 24"><path d="m6.4 5 5.6 5.6L17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4z"/></svg></button><a class="hm" href="#home">Home</a><a href="#rambam">Rambam</a><a href="#maamarim">Maamarim</a><a href="#sichos">Sichos</a><a href="#seforim">Seforim</a><a href="#gemara">Gemara<span class="x">&nbsp;&amp; Halacha</span></a><a href="#ask">Ask<span class="x">&nbsp;the Rav</span></a></nav><input id="q" type="search" placeholder="Search" aria-label="Search all classes"></div></header>
 <div id="band"></div>
 <style>
 main{flex:1;padding-bottom:clamp(70px,9vw,130px)}
@@ -145,6 +147,19 @@ footer{border-top:1px solid var(--line);padding-block:44px}footer .w{display:gri
 @media(max-width:480px){#dock:not(.full) .np .a{display:none}#rdh .nw:not(.pd){font-size:15px}}
 </style>
 <footer><div class="w"><div><b>Beis HaMelech</b><p>Classes by Rabbi Moshe Perlstein. Recordings are streamed from Chabad.org, Transistor, Project Likkutei Sichos and Project Melukat.</p></div><ul><li><a href="#rambam">Rambam</a></li><li><a href="#maamarim">Maamarim</a></li><li><a href="#sichos">Sichos</a></li><li><a href="#seforim">Seforim</a></li><li><a href="#gemara">Gemara &amp; Halacha</a></li></ul><ul><li><a href="#ask">Ask the Rav</a></li><li><a href="mailto:rabbi@lmchicago.org">rabbi@lmchicago.org</a></li></ul></div></footer>
+<style>
+@media(max-width:860px){
+.top .w{flex-wrap:wrap;gap:0 12px;padding-block:10px}.mb{display:flex;gap:4px;margin-left:auto;margin-right:-10px}.mb button,#nx{width:48px;height:48px;display:grid;place-items:center}.mb svg,#nx svg{width:27px;height:27px;fill:currentColor}
+.top input,.top input:focus{display:none;order:4;width:100%;margin:4px 0 8px;height:48px;font-size:18px}.top.so input{display:block}
+#nbg{position:fixed;inset:0;z-index:90;background:#1a0d07a6}
+.top nav{position:fixed;z-index:91;inset:0 0 0 auto;width:min(84vw,350px);margin:0;padding:10px 26px max(26px,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:flex-start;gap:0;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);border-top:7px solid var(--green);box-shadow:-10px 0 44px #1a0d0740;transform:translateX(103%);visibility:hidden;transition:transform .42s var(--e),visibility 0s .42s}
+.mo .top nav{transform:none;visibility:visible;transition:transform .42s var(--e)}html.mo{overflow:hidden}
+#nx{align-self:flex-end;margin-right:-14px;margin-bottom:6px;flex:none}
+.top nav a,.top nav .hm{display:flex;flex:none;min-height:60px;font:400 22px/1.25 var(--serif);letter-spacing:-.025em;border-bottom:1px solid var(--line);background:none}.top nav a:last-child{border:0}.top .x{display:inline}.top nav a[aria-current]{color:var(--green);font-weight:700}
+}
+@media(max-width:359px){.sec>header{flex-wrap:wrap;gap:2px 20px}.tl .t{padding:16px 12px}.tl .t b{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.top nav,.mo .top nav{transition:none}}
+</style>
 <section id="rd" aria-label="Text of this class" hidden><div class="rdt"><div id="rdh"></div><button id="rdx" aria-label="Close the text"><svg viewBox="0 0 24 24"><path d="m6.4 5 5.6 5.6L17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4z"/></svg></button></div><div id="rdb" tabindex="0"></div></section>
 <aside id="dock" aria-label="Player" hidden><button id="dn"><svg class="i" viewBox="0 0 24 24"><path d="M4.6 8.2 12 15.6l7.4-7.4 1.4 1.4L12 18.4 3.2 9.6z"/></svg>Close player</button><div class="dk">
 <div class="np"><div class="a" id="dt"></div><div class="x1"><b id="now"></b><small id="sub"></small><a id="cr" target="_blank" rel="noopener" hidden>Courtesy of Chabad.org</a></div></div>
@@ -492,6 +507,8 @@ book:'<path d="M100 62C78 46 46 44 22 50v92c26-6 56-3 78 12 22-15 52-18 78-12V50
 books:'<path d="M34 40h34v120H34z" fill="A"/><path d="M74 28h30v132H74z" fill="B"/><path d="M112 46l30-8 30 116-30 8z" fill="A"/><path d="M40 58h22M40 66h22M80 48h18M80 140h18M122 62l22-6M142 138l22-6" stroke="G" stroke-width="4"/><path d="M20 162h164" stroke="B" stroke-width="6"/>',
 candles:[66,134].map(x=>`<path d="M${x-10} 66h20v54h-20z" fill="A"/><path d="M${x-22} 120h44l-8 12h-9l4 26h14v10h-46v-10h14l4-26h-9z" fill="B"/>`+flame(x,56)).join(''),
 // Zemanim, Shabbos and Yom Tov: two regular candles with a smaller one between them
+// Gemara: an open daf, the Gemara in the middle with the commentaries around it
+daf:`<path d="M14 24h172v132H14z" fill="A"/><path d="M20 30h76v119H20zM104 30h76v119h-76z" fill="G"/><path d="M26 36h28v10H41v63h49v34H26zM59 36h31v68H74V46H59zM110 36h28v10h-13v77h49v20h-64zM143 36h31v52h-16V46h-15z" fill="B"/><path d="M46 51h23v53H46zM130 51h23v42h21v25h-44z" fill="A"/><path d="M93 149h14v31l-7-6-7 6z" fill="B"/>`,
 candles3:[[58,1],[100,.64],[142,1]].map(([x,k])=>`<g transform="translate(${x} 168) scale(${k})"><path d="M-10-102h20v54h-20z" fill="A"/><path d="M-22-48h44l-8 12h-9l4 26h14v10h-46v-10h14l4-26h-9z" fill="B"/>`+flame(0,-112)+'</g>').join(''),
 matzah:'<circle cx="100" cy="100" r="74" fill="A"/><circle cx="100" cy="100" r="66" fill="none" stroke="B" stroke-width="3"/>'+rep(7,r=>rep(7,c=>(r-3)**2+(c-3)**2<11?`<ellipse cx="${46+c*18}" cy="${46+r*18}" rx="3" ry="4.5" fill="B"/>`:'')),
 shofar:'<path d="M26 58c-4 46 26 86 78 90 34 3 58-12 74-42l-20-14c-10 18-26 26-46 23-32-4-50-28-54-62-3-14-29-12-32 5z" fill="A"/><path d="M178 106l-20-14" stroke="B" stroke-width="9" stroke-linecap="round"/><path d="M42 52c10-6 14-3 16 1M62 98l-16 14M84 122l-8 18" stroke="B" stroke-width="5" fill="none"/>',
@@ -538,8 +555,8 @@ const short=p=>p.replace(/^Chapters? /,'').replace(/, Halachas? /,':').replace(/
 // Every class becomes one record: tag, heading, line below, thumbnail, and its recordings
 const rRec=r=>({k:r[3],tag:r[1],h:r[4]||r[2],s:r[4]?r[2]:'',full:r[1]+', '+r[2]+(r[4]?': '+r[4]:''),th:{title:r[1],sub:/^Ch/.test(r[2])&&r[2]!='Charoses'?short(r[2]):'',topic:r[4],sect:r[1]},parts:[['1',r[3]]]});
 const mRec=m=>{const parts=m[4].split(' ').map(p=>p.split('=')),yr=m[0]=='Other'?'':m[0],sh=m[2].replace(/^(Motzaei )?Shabbos Parshas |^Parshas |, (Mevorchim|eve of|parshas|Parshas|\d).*$| \(series.*/g,'').replace(/, (first|second) maamar/,'').replace(/, (from the|Yehafech).*/,'').replace(' Yehafech L\'simchah','');return{k:parts[0][1],kind:'m',tag:yr?'Maamar '+yr:'Maamar',meta:num(parts.length,'part','parts'),h:m[2],s:m[3],full:m[2]+(yr?', '+yr:''),th:{title:sh,sub:yr,topic:m[2].replace(/Shabbos Parshas|Motzaei|^Parshas/g,''),sect:'',pal:hash(sh+yr)},parts}};
-const gRec=g=>({k:g[2],kind:'h',tag:g[3]?'Gemara':'Halacha',h:g[3]&&g[1]||g[0],s:g[3]&&g[1]?g[0]:g[3]?'':g[1],full:g[0],th:{title:g[0].replace('The concept of i','I'),topic:g[1],sect:g[3]?'Madda':'Introduction',pal:G.length-1-G.indexOf(g)},parts:[['1',g[2]]]});
-const SART={'Lech Lecha':'moon',Toldos:'water',Miketz:'wheat',Bo:'tefillin',Terumah:'mikdash',Tazria:'house',Emor:'candles3',Behar:'tree',Naso:'torah',Chukas:'water',Balak:'tree',Matos:'deed',Masei:'house',Eikev:'wheat',Shoftim:'scales',Savo:'wheat',Vayeilech:'torah',"Asarah B'Teves":'mikdash','Parshas Zachor':'crown',Nissan:'moon','12-13 Tammuz':'fire',Pesach:'matzah',Sukkos:'lulav',Chanukah:'menorah'};for(const k in SART)SECT['s '+k]=SART[k];
+const gRec=g=>({k:g[2],kind:'h',tag:g[3]?'Gemara':'Halacha',h:g[3]&&g[1]||g[0],s:g[3]&&g[1]?g[0]:g[3]?'':g[1],full:g[0],th:{title:g[0].replace('The concept of i','I'),topic:g[1],sect:g[3]?'daf':'Introduction',pal:G.length-1-G.indexOf(g)},parts:[['1',g[2]]]});
+const SART={'Lech Lecha':'moon',Toldos:'water',Miketz:'wheat',Bo:'tefillin',Terumah:'mikdash',Tazria:'house',Emor:'candles3',Behar:'tree',Naso:'torah',Chukas:'water',Balak:'tree',Matos:'deed',Masei:'house',Eikev:'wheat',Shoftim:'scales',Savo:'wheat',Vayeilech:'torah',"Asarah B'Teves":'mikdash','Parshas Zachor':'crown',Nissan:'moon','12-13 Tammuz':'fire',Pesach:'matzah',Sukkos:'lulav',Chanukah:'menorah'};SECT.daf='daf';for(const k in SART)SECT['s '+k]=SART[k];
 const sRec=x=>({k:x[3],kind:'s',tag:'Sicha',h:x[1]+(x[2]?', Sicha '+x[2]:''),s:'Likkutei Sichos, chelek '+x[0],full:'Likkutei Sichos, chelek '+x[0]+', '+x[1]+(x[2]?', sicha '+x[2]:''),th:{title:x[1],sub:'Chelek '+x[0],topic:SART[x[1]]?'':x[1],sect:'s '+x[1],pal:hash(x[1]+x[0])},parts:[['1',x[3]]]});
 const byP=x=>{const i=PAR.indexOf(x[1]);return i<0?99:i},SB=[['Bereishis',0,12],['Shemos',12,23],['Vayikra',23,33],['Bamidbar',33,43],['Devarim',43,53],['Yomim Tovim and special days',99,100]];
 const rc=(o,lead)=>{reg[++rid]=o;return `<button class="c rv${lead?' ld':''}" data-r="${rid}">${thumb(o.th,1)}<span class="tx"><span class="mt"><i class="${o.kind||''}">${e(o.tag)}</i>${o.meta?`<span>${o.meta}</span>`:''}</span><strong><span>${e(o.h)}</span></strong>${o.s?`<small>${e(o.s)}</small>`:''}</span></button>`};
@@ -623,7 +640,7 @@ addEventListener('keydown',v=>{if(!/^Arrow(Left|Right)$/.test(v.key)||v.altKey||
 // Left open overnight, the band moves to the new day
 setInterval(()=>{if(today0()!=bandDay){band();show()}},6e4);
 // Front page
-const homeV=()=>sec('Browse by subject','',tile('rambam','books','Rambam',num(R.length)+' by sefer')+tile('maamarim','fire','Maamarim',mms(M.length)+' by year')+tile('sichos','menorah','Sichos','Likkutei Sichos by chelek')+tile('seforim','torah','Seforim',SEFORIM.length?num(SEFORIM.length,'sefer','seforim'):'Coming soon')+tile('gemara','book','Gemara &amp; Halacha',num(G.length))+tile('ask','deed','Ask the Rav','Send a question'),'tl f')
+const homeV=()=>sec('Browse by subject','',tile('rambam','books','Rambam',num(R.length)+' by sefer')+tile('maamarim','fire','Maamarim',mms(M.length)+' by year')+tile('sichos','book','Sichos','Likkutei Sichos by chelek')+tile('seforim','torah','Seforim',SEFORIM.length?num(SEFORIM.length,'sefer','seforim'):'Coming soon')+tile('gemara','daf','Gemara &amp; Halacha',num(G.length))+tile('ask','deed','Ask the Rav','Send a question'),'tl f')
 +sec('Rambam by sefer','<a href="#rambam">Open Rambam</a>',sef(),'tl sv')
 +sec('Maamarim by year','<a href="#maamarim">Open maamarim</a>',chips(yl(years.filter(y=>y!='Other')),'','big'),'')
 +sec('Sichos by chelek','<a href="#sichos">Open sichos</a>',chips(sCH(),'','big'),'')
@@ -650,7 +667,15 @@ function show(top){
  const hm=!q.length&&!ask&&!s&&!y&&!z&&!sc&&!['rambam','maamarim','sichos','seforim','gemara'].includes(h);$('band').hidden=!hm;if(hm){if($('band').firstChild)place();else band()}$('askpage').hidden=!ask;$('view').innerHTML=ask?'':v;document.title=(ask?'Ask the Rav | ':t?t+' | ':'')+'Beis HaMelech';if(top)scrollTo(0,0);mark();reveal();
 }
 const mark=()=>document.querySelectorAll('.c[data-r],.sl li [data-r]').forEach(b=>{const y=!!cur&&reg[b.dataset.r].k==cur.k;b.classList.toggle('on',y);b.classList.toggle('pl',y&&!em()&&!au.paused)});
-addEventListener('hashchange',()=>{openT(false);$('q').value='';show(1)});$('q').addEventListener('input',()=>show());
+// The side menu and the search field on phones
+const root=document.documentElement,menu=v=>{const was=root.classList.contains('mo');if(v==was)return;root.classList.toggle('mo',v);$('nbg').hidden=!v;$('mb').setAttribute('aria-expanded',v);for(const x of[document.querySelector('main'),document.querySelector('footer'),$('band'),$('dock')])if(x)x.inert=v;v?$('nx').focus({preventScroll:true}):$('mb').focus({preventScroll:true})};
+const find=v=>{document.querySelector('.top').classList.toggle('so',v);$('sb').setAttribute('aria-expanded',v);if(v)$('q').focus()};
+$('mb').onclick=()=>menu(true);$('nx').onclick=$('nbg').onclick=()=>menu(false);$('nav').addEventListener('click',v=>{if(v.target.closest('a'))menu(false)});
+$('sb').onclick=()=>{const v=!document.querySelector('.top').classList.contains('so');if(!v&&$('q').value){$('q').value='';show()}find(v)};
+addEventListener('keydown',v=>{if(v.key=='Escape'&&root.classList.contains('mo')){v.stopImmediatePropagation();menu(false)}else if(v.key=='Tab'&&root.classList.contains('mo')){const a=[$('nx'),...$('nav').querySelectorAll('a')],k=a.indexOf(document.activeElement);if(v.shiftKey?k<=0:k==a.length-1){v.preventDefault();a[v.shiftKey?a.length-1:0].focus()}}},true);
+let sx=0,sy=0;$('nav').addEventListener('touchstart',v=>{sx=v.touches[0].clientX;sy=v.touches[0].clientY},{passive:true});$('nav').addEventListener('touchend',v=>{const t=v.changedTouches[0];if(t.clientX-sx>60&&Math.abs(t.clientY-sy)<50)menu(false)},{passive:true});
+matchMedia('(min-width:861px)').addEventListener('change',v=>{if(v.matches)menu(false)});
+addEventListener('hashchange',()=>{find(false);openT(false);$('q').value='';show(1)});$('q').addEventListener('input',()=>show());
 // Player: one audio element for podcast and Project Melukat classes, so parts follow on without a break.
 // Chabad.org classes use Chabad.org's own embedded player, set to start by itself.
 const SQ='https://static1.squarespace.com/static/6461a0cf0cf1867946cc4ced/t/',MEL={melukat1:SQ+'65fae7504fded452b02e293f/1710942127314/Pt.+1+-+R_+Moshe+Perlstein+-+Vayishlach+Yehoshua+5736.m4a',melukat2:SQ+'65fae76e9b60e47885e82646/1710942127319/Pt.+2+-+R_+Moshe+Perlstein+-+Vayishlach+Yehoshua+5736.m4a'};
