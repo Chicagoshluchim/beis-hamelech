@@ -1,0 +1,2 @@
+# Recordings the updater should leave off the site, one number to a line.
+# It is the 8 letters and numbers at the end of the recording's link, for example: 9416678c
