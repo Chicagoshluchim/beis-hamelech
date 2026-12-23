@@ -3,14 +3,14 @@
 
 export const PARSHA = [
  ['Bereishis','בראשית','breishis bereshis bereshit breishit braishis'],['Noach','נח','noah'],['Lech Lecha','לך לך','lech lcha|lech l cha'],['Vayeira','וירא','vayera vayero'],
- ['Chayei Sarah','חיי שרה','chayey sarah|chaye sarah|chayei soroh|chayei sara'],['Toldos','תולדות','toldot toldois'],['Vayeitzei','ויצא','vayetze vayetzei vayeitze vayetzeh'],['Vayishlach','וישלח','vayishlah'],
+ ['Chayei Sarah','חיי שרה','chayey sarah|chaye sarah|chayei soroh|chayei sara|chaye sara|chayei soro'],['Toldos','תולדות','toldot toldois'],['Vayeitzei','ויצא','vayetze vayetzei vayeitze vayetzeh'],['Vayishlach','וישלח','vayishlah'],
  ['Vayeishev','וישב','vayeshev vyeishev veyeishev'],['Miketz','מקץ','mikeitz mikets'],['Vayigash','ויגש',''],['Vayechi','ויחי','vayichi vayehi'],
  ['Shemos','שמות','shmos shemot shmot'],["Va'eira",'וארא','vaera vaeirah'],['Bo','בא',''],['Beshalach','בשלח','bshalach'],['Yisro','יתרו','yitro'],['Mishpatim','משפטים',''],['Terumah','תרומה','truma teruma trumah'],
- ['Tetzaveh','תצוה','tetzave titzaveh'],['Sisa','תשא','ki sisa|ki tisa|tisa|ki siso'],['Vayakhel','ויקהל','vayakel'],['Pekudei','פקודי','pikudei pekudey pkudei'],
+ ['Tetzaveh','תצוה','tetzave titzaveh tezaveh tezave'],['Sisa','תשא','ki sisa|ki tisa|tisa|ki siso'],['Vayakhel','ויקהל','vayakel'],['Pekudei','פקודי','pikudei pekudey pkudei'],
  ['Vayikra','ויקרא','vayikro'],['Tzav','צו',''],['Shemini','שמיני','shmini'],['Tazria','תזריע','sazria'],['Metzora','מצורע','metzorah'],['Acharei','אחרי','acharey|acharei mos|acharei mot'],['Kedoshim','קדושים','kdoshim'],['Emor','אמור',''],
  ['Behar','בהר','bhar'],['Bechukosai','בחוקותי','bchukoisai bechukotai bchukosai'],['Bamidbar','במדבר','bmidbar'],['Naso','נשא','nasso'],["Beha'aloscha",'בהעלותך','behaaloscha bhaaloscha behaloscha behaalotcha'],['Shlach','שלח','shelach|shlach lcha|shelach lecha|shlach lecha'],
  ['Korach','קרח','korah'],['Chukas','חוקת','chukat chukkas'],['Balak','בלק','bolok'],['Pinchas','פינחס','pinchos'],['Matos','מטות','mattos matot'],['Masei','מסעי','masai massei maasei'],
- ['Devarim','דברים','devorim dvarim'],["Va'eschanan",'ואתחנן','vaeschanan vaetchanan voeschanan'],['Eikev','עקב','ekev'],["Re'eh",'ראה','reeh ree'],['Shoftim','שופטים',''],['Seitzei','תצא','seitze|ki seitzei|ki seitze|ki teitzei|teitzei|setzei'],['Savo','תבוא','ki savo|ki tavo|tavo|sovo'],
+ ['Devarim','דברים','devorim dvarim'],["Va'eschanan",'ואתחנן','vaeschanan vaetchanan voeschanan vasechanan vaschanan'],['Eikev','עקב','ekev aikev'],["Re'eh",'ראה','reeh ree'],['Shoftim','שופטים',''],['Seitzei','תצא','seitze|ki seitzei|ki seitze|ki teitzei|teitzei|setzei|tetze|tetzei|seitzeh'],['Savo','תבוא','ki savo|ki tavo|tavo|sovo'],
  ['Nitzavim','נצבים','netzavim nezavim nitzovim'],['Vayeilech','וילך','vayelech'],['Haazinu','האזינו','haazino'],
 ];
 // Month numbers follow the Jewish year from Tishrei

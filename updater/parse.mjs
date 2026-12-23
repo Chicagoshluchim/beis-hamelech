@@ -159,3 +159,24 @@ export function indepth(title,desc){
  if(x)return{to:'R',...x,line:cap(spell(a.length?t.replace(/^\s*ram?a?m?ba?b?m\s+/i,'').replace(x.all,''):t))};
  return{to:'G',name:cap(spell(t)),line:''};
 }
+
+/* Sichos: "Chelek 25, Lech Lecha 2 - Rabbi Moshe B. Perlstein" -> chelek 25, Lech Lecha, sicha 2 */
+const SHOL=[["Asarah B'Teves",/asara|10 teve/i,'עשרה בטבת'],['Parshas Zachor',/zachor|zochor/i,'פרשת זכור'],['Parshas Shekalim',/shekalim|shkalim/i,'שקלים'],['Parshas Parah',/parsh\S* parah/i,'פרשת פרה'],['Parshas Hachodesh',/hachodesh/i,'פרשת החודש'],['12-13 Tammuz',/(?:yud.?be?i?s|12).*tam+uz/i,'י"ב י"ג תמוז'],
+ ['Purim Katan',/purim kat/i,'פורים קטן'],['Purim',/purim/i,'פורים'],['Chanukah',/chanuk/i,'חנוכה'],['Shabbos Hagadol',/hagodol|hagadol/i,'שבת הגדול'],['Erev Pesach',/erev pesach/i,'ערב פסח'],['Pesach',/pesach/i,'חג הפסח'],["Lag B'omer",/lag b/i,'ל"ג בעומר'],['Shavuos',/shavuo/i,'חג השבועות'],
+ ['Rosh Hashanah',/rosh hash/i,'ראש השנה'],['Yom Kippur',/yom (?:ha)?kip/i,'יום הכיפורים'],['Sukkos',/suk+o/i,'חג הסוכות'],['18 Elul',/(?:chai|18) elul/i,'ח"י אלול'],['19 Kislev',/(?:yud.?tes|19) kislev/i,'י"ט כסלו']];
+const CHAP=s=>s.replace(/(^|[ -])([a-z])/g,(_,a,b)=>a+b.toUpperCase());
+export function sicha(raw){
+ const m=tidy(raw).match(/^chelek\s+(\d{1,2})\s*[,:-]?\s+(.+?)\s+-\s+/i);if(!m)return null;
+ const k=m[2].match(/^(.*?)[\s,]+(?:sicha\s+)?(\d)$/i),t=(k?k[1]:m[2]).trim(),n=k?+k[2]:0,p=findPar(t),h=SHOL.find(x=>x[1].test(t));
+ const only=p.length==1&&PA[p[0]].includes(plain(t).replace(/^(?:parshas|parshat) /,''));
+ const mo=MONTH.find(x=>new RegExp('^(?:'+x[2]+')$','i').test(t));
+ const name=only?PARSHA[p[0]][0]:h?h[0]:mo?mo[0]:CHAP(t);return{chelek:+m[1],name,n,known:!!(only||h||mo)};
+}
+// The page of that sicha in the list of Likkutei Sichos on Chabad.org; nothing when it is not certain
+export function sichaText(nav,[ch,name,n]){
+ const all=[],w=(x,v)=>{for(const c of x.children||[]){const t=(c['hebrew-title']||'').trim(),q=t.match(/^חלק ([א-ת"'״׳]+)$/);if((c.children||[]).length)w(c,q?gem(q[1]):v);else all.push([v,t,c['article-id']])}};w(nav,0);
+ const norm=s=>s.replace(/[״”“]/g,'"').replace(/[׳’]/g,"'").replace(/^כי /,'').replace('פינחס','פנחס').trim();
+ const he=norm(PARSHA.find(x=>x[0]==name)?.[1]||SHOL.find(x=>x[0]==name)?.[2]||MONTH.find(x=>x[0]==name)?.[1].split('|')[0]||'');if(!he)return 0;
+ const hit=all.filter(([v,t])=>{if(v!=ch)return false;const q=t.match(/^(.*?)(?: \(([א-ת])\))?$/);return norm(q[1])==he&&(n?q[2]&&gem(q[2])==n:!q[2])});
+ return hit.length==1?hit[0][2]:0;
+}

@@ -5,9 +5,9 @@ import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} fro
 import * as P from './parse.mjs';
 
 const HERE=path.dirname(fileURLToPath(import.meta.url)),ROOT=process.env.ROOT||path.join(HERE,'..'),at=f=>path.join(ROOT,f),SITE=at('site/index.html'),STATE=at('updater/state.json'),TEXTS=at('updater/texts.json');
-const FEED={maamarim:'https://feeds.transistor.fm/daily-maamar',indepth:'https://feeds.transistor.fm/in-depth-shiur-on-ramabam-and-talmud',rambam:'https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam3/variant/31404'};
+const FEED={maamarim:'https://feeds.transistor.fm/daily-maamar',indepth:'https://feeds.transistor.fm/in-depth-shiur-on-ramabam-and-talmud',sichos:'https://feeds.captivate.fm/sichaindepth/',rambam:'https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam3/variant/31404'};
 const SERIES='https://www.chabad.org/multimedia/audio_cdo/aid/5209075/jewish/In-Depth-Rambam-Insights.htm',TT='https://www.chabad.org/api/v2/chabadorg/torahtexts/';
-const RAV=/perl?ste?in/i,FIX=process.env.FIXTURES,NOW=process.env.NOW?new Date(process.env.NOW):new Date();
+const RAV=/pea?re?l?s?l?te?in/i,FIX=process.env.FIXTURES,NOW=process.env.NOW?new Date(process.env.NOW):new Date();
 const log=[],check=[],warn=[],say=s=>{log.push(s);console.log('+ '+s)},ask=s=>{check.push(s);console.log('? '+s)},oops=s=>{warn.push(s);console.log('! '+s)};
 const wait=ms=>new Promise(r=>setTimeout(r,FIX?0:ms));
 
@@ -34,7 +34,7 @@ const span=n=>{const a=html.match(new RegExp('const '+n+'=([\\[{])\\n')),i=a&&ht
 const read=n=>{const[i,j]=span(n);return new Function('return '+html.slice(i,j))()};
 const js=v=>JSON.stringify(v).replace(/</g,'\\u003c').replace(/\u2028|\u2029/g,' ');
 const write=(n,v)=>{const[i,j]=span(n);html=html.slice(0,i)+(Array.isArray(v)?'[\n'+v.map(js).join(',\n')+'\n]':'{\n'+Object.entries(v).map(([k,x])=>js(k)+':'+js(x)).join(',\n')+'\n}')+html.slice(j)};
-const L={R:read('R'),M:read('M'),G:read('G'),TX:read('TX'),LINKS:read('LINKS')},had={R:L.R.length,M:L.M.length,G:L.G.length};const was=JSON.stringify(L);
+const L={R:read('R'),M:read('M'),G:read('G'),LS:read('LS'),TX:read('TX'),LINKS:read('LINKS')},had={R:L.R.length,M:L.M.length,G:L.G.length,LS:L.LS.length};const was=JSON.stringify(L);
 const st=fs.existsSync(STATE)?JSON.parse(fs.readFileSync(STATE,'utf8')):{};st.media??={};st.rambam??=[];st.pages??=[];const was2=JSON.stringify(st);
 const skip=new Set((fs.existsSync(at('updater/skip.txt'))?fs.readFileSync(at('updater/skip.txt'),'utf8'):'').split('\n').map(l=>l.replace(/#.*/,'').trim()).filter(Boolean));
 const pod=u=>(u.match(/^https:\/\/media\.transistor\.fm\/([0-9a-f]{8}\/[0-9a-f]{8})\.mp3/)||[])[1];
@@ -86,6 +86,26 @@ async function indepth(){
  }
 }
 
+/* ---------- Sichos: the Sicha In Depth podcast of Project Likkutei Sichos ---------- */
+async function sichos(){
+ const have=new Set(L.LS.map(x=>x[3]));
+ for(const it of items(await get(FEED.sichos)).sort((a,b)=>a.date-b.date)){
+  const id=(it.url.match(/\/episode\/([0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})\.mp3/)||[])[1];if(!id||!RAV.test(it.title)||have.has(id)||skip.has(id))continue;
+  const x=P.sicha(it.title);if(!x){ask(`A new sicha could not be placed: "${it.title}"`);continue}
+  L.LS.push([x.chelek,x.name,x.n,id,'']);have.add(id);say(`New sicha: chelek ${x.chelek}, ${x.name}${x.n?', sicha '+x.n:''}`);if(!x.known)ask(`Please check the name of this sicha: "${it.title}". On the site it is "${x.name}".`);
+ }
+ L.LS=L.LS.map((x,i)=>[x,i]).sort(([a,i],[b,j])=>a[0]-b[0]||(parseInt(a[4])||1e9)-(parseInt(b[4])||1e9)||i-j).map(x=>x[0]);
+}
+// The text of each sicha: its page on Chabad.org, then its PDF. A few at a time.
+async function sichaTexts(){
+ const day=NOW.toISOString().slice(0,10);if(st.sichaWait>day)return;
+ const later=n=>{st.sichaWait=new Date(+NOW+n*864e5).toISOString().slice(0,10)};
+ try{
+  if(!(st.sichaList>day)&&L.LS.some(x=>!x[4])){const nav=JSON.parse(await get(TT+'book-navigation/6484400',1));for(const x of L.LS.filter(x=>!x[4])){const id=P.sichaText(nav,x);if(id)x[4]=String(id);else st.sichaList=new Date(+NOW+7*864e5).toISOString().slice(0,10)}}
+  let n=0;for(const x of L.LS){if(!/^\d+$/.test(x[4]))continue;if(++n>10)break;const p=(JSON.parse(await get(TT+'book-page/'+x[4]+'?commentsLimit=-1',1)).media?.['pdf-url']||'').match(/\/media\/pdf\/(\d+\/\w+)\.pdf/)?.[1];if(p)x[4]+=' '+p}
+ }catch(e){later(7);oops('The texts of the sichos will be looked at again in a week. ('+e.message+')')}
+}
+
 /* ---------- Rambam classes on Chabad.org ---------- */
 const spot=r=>r[1]+'|'+r[2],chap=r=>r[1]+'|'+r[2].replace(/, Halacha.*/,''),isC=i=>/^\d{7,8}$/.test(i);
 async function rambamFeed(){
@@ -134,7 +154,7 @@ const bad=[],step=async(name,f,must)=>{const keep=JSON.stringify([L,st]);try{awa
 for(const r of st.rambam)if(!L.R.some(x=>x[3]==r[3])&&!skip.has(r[3])){L.R.push(r.slice(0,5));if(r[5])L.LINKS[r[3]]=r[5]}
 const month=NOW.toISOString().slice(0,7);
 if(st.month!=month){await step('Texts of the maamarim',refreshTexts);st.month=month} // also keeps GitHub from pausing the schedule in a quiet stretch
-await step('Daily Maamar podcast',maamarim,1);await step('In-depth podcast',indepth,1);await step('Rambam feed on Chabad.org',rambamFeed,1);
+await step('Daily Maamar podcast',maamarim,1);await step('In-depth podcast',indepth,1);await step('Rambam feed on Chabad.org',rambamFeed,1);await step('Project Likkutei Sichos podcast',sichos,1);await step('Texts of the sichos',sichaTexts);
 // Chabad.org does not let programs read its list pages (it answered 403), so only its feed is used. If they allow it one day, set PAGES to 1.
 if(process.env.PAGES)await step('Rambam pages on Chabad.org',rambamPages);
 const first=s=>(s.match(/\d+/g)||[999]).map(Number),rank=r=>r[0]=='Introduction'?-1:P.ORDER.indexOf(r[1]);
@@ -144,10 +164,10 @@ L.R=L.R.map((r,i)=>[r,i]).sort(([a,i],[b,j])=>{const d=rank(a)-rank(b);if(d)retu
 /* ---------- Check everything, then save ---------- */
 const now=JSON.stringify(L);
 if(now!=was){
- const ids=[...L.R.map(r=>r[3]),...L.G.map(g=>g[2]),...L.M.flatMap(m=>parts(m).map(p=>p[1]))];
- const no=ids.length!=new Set(ids).size?'a recording appears twice':L.R.length<had.R||L.M.length<had.M||L.G.length<had.G?'classes went missing':L.R.some(r=>r[0]!='Introduction'&&!P.ORDER.includes(r[1]))?'a class has no place in the Rambam':'';
+ const ids=[...L.R.map(r=>r[3]),...L.G.map(g=>g[2]),...L.LS.map(x=>x[3]),...L.M.flatMap(m=>parts(m).map(p=>p[1]))];
+ const no=ids.length!=new Set(ids).size?'a recording appears twice':L.R.length<had.R||L.M.length<had.M||L.G.length<had.G||L.LS.length<had.LS?'classes went missing':L.R.some(r=>r[0]!='Introduction'&&!P.ORDER.includes(r[1]))?'a class has no place in the Rambam':'';
  if(no)throw new Error('Nothing was changed on the site, because '+no+'.');
- for(const n of['R','M','G','TX','LINKS'])write(n,L[n]);
+ for(const n of['R','M','G','LS','TX','LINKS'])write(n,L[n]);
  for(const s of html.matchAll(/<script>([\s\S]*?)<\/script>/g))new Function(s[1]); // the page must still be readable
  fs.writeFileSync(SITE,html);
 }
@@ -155,6 +175,6 @@ if(JSON.stringify(st)!=was2)fs.writeFileSync(STATE,JSON.stringify(st,null,1)+'\n
 if(log.length||check.length){const f=at('UPDATES.md'),old=fs.existsSync(f)?fs.readFileSync(f,'utf8').replace(/^# .*\n+/,''):'';fs.writeFileSync(f,'# What the updater added\n\n**'+NOW.toISOString().slice(0,10)+'**\n\n'+[...log,...check.map(c=>'Please check: '+c)].map(l=>'- '+l).join('\n')+'\n\n'+old)}
 if(process.env.GITHUB_OUTPUT){fs.appendFileSync(process.env.GITHUB_OUTPUT,`changed=${now!=was}\n`);if(check.length)fs.writeFileSync(path.join(process.env.RUNNER_TEMP||'/tmp','check.md'),check.map(c=>'- '+c).join('\n')+'\n\nThe classes are already on the site. To fix a name or a place, edit the line in `site/index.html`; the updater leaves lines that are there as they are.\n')}
 if(warn.length)console.log('Notes: '+[...new Set(warn)].join('; '));
-console.log(`${L.M.length} maamarim, ${L.R.length} Rambam classes, ${L.G.length} Gemara and halacha classes. ${log.length?log.length+' changes.':'Nothing new.'}`);
+console.log(`${L.M.length} maamarim, ${L.R.length} Rambam classes, ${L.G.length} Gemara and halacha classes, ${L.LS.length} sichos. ${log.length?log.length+' changes.':'Nothing new.'}`);
 // If a source cannot be reached, one failed run a day, so GitHub sends one email and not eight
 if(bad.length){console.log('Not reachable this time: '+bad.join(', '));if(process.env.STRICT||NOW.getUTCHours()<3)process.exitCode=1}
