@@ -45,6 +45,8 @@ a{color:inherit;text-decoration:none}button,input,textarea{font:inherit;color:in
 .sl,.askb:not(.cs){position:relative}.sl::after,.askb:not(.cs)::after{content:"";position:absolute;inset:12px;border:3px double #E4C27C80;pointer-events:none}
 .mt i.m{color:#76500F}.top{border-bottom:3px double #C9A255}
 .pill.nk{background:var(--ink);color:#FCFAF6;border-color:var(--ink)}.pill.nk:hover{background:transparent;color:var(--ink)}
+/* One slide for each swipe */
+.sl{scroll-snap-stop:always}.scr{overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom}
 /* Sichos */
 .mt i.s{color:#5E1A24;background:#EADBB9}.tl.ch.lsk .t i{font-size:56px}.tl.ch.lsk .t b{margin-top:14px;font-size:21px}
 .tl.f:has(>:nth-child(6):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -576,7 +578,7 @@ function parsha(){
  const w=Math.max(0,Math.ceil((today0()-SAT)/7)),c=WEEKS[w];if(!c)return null;
  let title,re;if(PMAP[c])[title,re]=PMAP[c];else{const n=parseInt(c,36),l=c.endsWith('+')?[PAR[parseInt(c.slice(0,-1),36)],PAR[parseInt(c.slice(0,-1),36)+1]]:[PAR[n]];title=l.join('-');re=new RegExp('('+l.join('|')+")(?=$|[ ,-])")}
  const hit=M.filter(m=>re.test(m[2].replace('Haazinu','Haazinu')));
- return {title,cards:[...hit.map(m=>[mRec(m),m[0]=='Other'?'':m[0]]),...LS.filter(x=>re.test(x[1])).map(x=>[sRec(x),'Chelek '+x[0]])],shab:SAT+w*7};
+ return {title,cards:[...LS.filter(x=>re.test(x[1])).map(x=>[sRec(x),'Chelek '+x[0]]),...hit.map(m=>[mRec(m),m[0]=='Other'?'':m[0]])],shab:SAT+w*7};
 }
 // Hebrew dates and Yomim Tovim named in the titles of the maamarim
 const MON=['Tishrei','Marcheshvan','Kislev','Teves','Shevat','Adar','Nissan','Iyar','Sivan','Tammuz','Menachem Av','Elul'],ALT={Tishri:'Tishrei',Heshvan:'Marcheshvan',Tevet:'Teves',Nisan:'Nissan',Tamuz:'Tammuz',Av:'Menachem Av','Adar I':'Adar I','Adar II':'Adar'};
@@ -591,30 +593,33 @@ function soon(skip){
 let bandDay=0;
 function band(){
  bandDay=today0();const P=parsha(),a=track(1),b=track(3),near=soon(new Set(P?P.cards.filter(c=>c[0].kind=='m').map(c=>M.find(m=>m[4].includes(c[0].k))[4]):[]))||[];
- const S=[],n=5;if(P)S.push(['parsha','Parsha',"This week's parsha",P.title,P.cards.length?P.cards.slice(0,n):near.slice(0,3),P.cards.length?[['m','Maamarim'],['s','Sichos']].filter(k=>P.cards.some(c=>c[0].kind==k[0])).map(k=>k[1]).join(' and ').replace('and S','and s')+' on the parsha.':'No maamar or sicha on this parsha is listed yet. These are for the days ahead.',...(P.cards[0]?.[0].kind=='s'?['sichos','All sichos']:['maamarim','All maamarim'])]);
+ const S=[],n=5;if(P)S.push(['parsha','Parsha',"This week's parsha",P.title,P.cards.length?P.cards.slice(0,Math.max(n,3+P.cards.filter(c=>c[0].kind=='s').length)):near.slice(0,3),P.cards.length?[['s','Sichos'],['m','Maamarim']].filter(k=>P.cards.some(c=>c[0].kind==k[0])).map(k=>k[1]).join(' and ').replace('and M','and m')+' on the parsha.':'No maamar or sicha on this parsha is listed yet. These are for the days ahead.',...(P.cards[0]?.[0].kind=='s'?['sichos','All sichos']:['maamarim','All maamarim']),P.cards[0]?.[0].kind=='s'&&P.cards.some(c=>c[0].kind=='m')?'<a href="#maamarim">All maamarim</a>':'']);
  const say=t=>t.cards[0]?.[1]=='Today'?'There is a class on today\u2019s chapters.':'No class on today\u2019s learning. Here is what comes next.';
  S.push(['one','Rambam: 1 perek','Rambam, one perek a day',a.title,a.cards.slice(0,n),say(a),a.link,'All in this sefer'],['three','Rambam: 3 perakim','Rambam, three perakim a day',b.title,b.cards.slice(0,n),say(b),b.link,'All in this sefer']);
  const nx=P&&!P.cards.length?near.slice(3):near;if(nx.length)S.push(['soon','On the calendar','On the calendar','Coming up',nx.slice(0,n),'Maamarim for the dates ahead.','maamarim','All maamarim']);
  const n0=new Date();let hd='';try{hd=new Intl.DateTimeFormat('en-US-u-ca-hebrew',{day:'numeric',month:'long',year:'numeric'}).format(n0)}catch{}
  const li=([o,w])=>{reg[++rid]=o;return `<li><button data-r="${rid}"><b>${e(o.h)}</b><i>${e(w)}</i><small>${e(o.kind=='m'?[o.s,o.meta].join(', '):o.s?o.tag+', '+o.s:o.tag)}</small></button></li>`};
  $('band').innerHTML=`<div class="w intro"><h1>Classes by Rabbi Moshe Perlstein</h1><p><span class="dt">${n0.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}${hd?', '+hd:''}</span>Dean of the Lubavitch Mesivta of Chicago and author of the sefarim Beis HaMelech on the Rambam.</p><a class="bk1" href="#seforim" aria-label="Beis HaMelech, open Seforim"><img src="${SEFER_PHOTO}" width="568" height="860" alt="The sefer Beis HaMelech on Sefer HaMadda"></a></div>
- <div class="scr" id="scr" role="region" aria-label="Today's learning" tabindex="0">${loop3(S.map(g=>`<section class="sl" data-s="${g[0]}"><div><span class="kk">${g[2]}</span><h2>${e(g[3])}</h2><p class="ds">${g[5]}</p><div class="go"><button class="pill" data-r="${rid+1}">${g[4][0]?.[1]=='Today'?'Listen to today\u2019s class':'Start listening'}</button><a href="#${g[6]}">${g[7]}</a></div></div><ul>${g[4].map(li).join('')}</ul></section>`).join(''))}</div>
+ <div class="scr" id="scr" role="region" aria-label="Today's learning" tabindex="0">${loop3(S.map(g=>`<section class="sl" data-s="${g[0]}"><div><span class="kk">${g[2]}</span><h2>${e(g[3])}</h2><p class="ds">${g[5]}</p><div class="go"><button class="pill" data-r="${rid+1}">${g[4][0]?.[1]=='Today'?'Listen to today\u2019s class':'Start listening'}</button><a href="#${g[6]}">${g[7]}</a>${g[8]||''}</div></div><ul>${g[4].map(li).join('')}</ul></section>`).join(''))}</div>
  <div class="w ctrl"><div class="jmp" role="group" aria-label="Today's learning">${S.map((g,i)=>`<button data-j="${g[0]}" aria-pressed="${!i}">${g[1]}</button>`).join('')}</div><div class="ar"><button data-m="-1" aria-label="Previous">&larr;</button><button data-m="1" aria-label="Next">&rarr;</button></div></div>`;
- const s=$('scr');at0=0;s.addEventListener('scroll',()=>{at0=near1()%nS();lit();clearTimeout(idle);idle=setTimeout(centre,140)},{passive:true});place();
+ const s=$('scr');at0=0;s.addEventListener('scroll',()=>{at0=near1()%nS();lit();clearTimeout(idle);if(!held)idle=setTimeout(centre,140)},{passive:true});
+ s.addEventListener('touchstart',()=>{held=1;clearTimeout(idle)},{passive:true});for(const k of['touchend','touchcancel'])s.addEventListener(k,v=>{if(!v.touches.length){held=0;clearTimeout(idle);idle=setTimeout(centre,220)}},{passive:true});place();
 }
 // The panels loop: three copies sit side by side, and the view quietly returns to the middle copy when it rests
-let at0=0,idle=0;
+let at0=0,idle=0,held=0,wide=innerWidth;
 const loop3=h=>{const c=h.replace(/<section /g,'<section aria-hidden="true" ').replace(/<(button|a) /g,'<$1 tabindex="-1" ');return c+h+c};
 const nS=()=>$('scr').children.length/3,stepX=()=>{const g=$('scr').children;return g[1].offsetLeft-g[0].offsetLeft},near1=()=>Math.round($('scr').scrollLeft/(stepX()||1));
 const lit=()=>{const k=$('scr').children[at0].dataset.s;document.querySelectorAll('.jmp button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.j==k))};
 const jump=x=>$('scr').scrollTo({left:x,behavior:'instant'});
 const place=()=>{if($('scr')&&stepX())jump((nS()+at0)*stepX())};
 const centre=()=>{if(!$('scr')||!stepX())return;const n=nS(),i=near1(),d=i<n?n:i>=2*n?-n:0;if(d)jump($('scr').scrollLeft+d*stepX())};
-addEventListener('resize',()=>{clearTimeout(idle);place()});
+addEventListener('resize',()=>{if(innerWidth!=wide){wide=innerWidth;clearTimeout(idle);place();return}
+ if(!held){clearTimeout(idle);idle=setTimeout(()=>{if(held||!$('scr')||!stepX())return;const x=$('scr').scrollLeft/stepX();if(Math.abs(x-Math.round(x))>.02)jump(Math.round(x)*stepX());centre()},260)}});
 const slide=by=>{clearTimeout(idle);centre();$('scr').scrollTo({left:(near1()+by)*stepX(),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})};
 $('band').addEventListener('click',v=>{const j=v.target.closest('[data-j]'),m=v.target.closest('[data-m]'),r=v.target.closest('[data-r]');
  if(j){const n=nS(),k=[...$('scr').children].findIndex(x=>x.dataset.s==j.dataset.j);let d=(k-near1()%n+n)%n;if(d>n/2)d-=n;slide(d)}else if(m)slide(+m.dataset.m);else if(r)press(r,r.closest('.sl'))});
-$('band').addEventListener('keydown',v=>{if(v.target.id=='scr'&&/^Arrow(Left|Right)$/.test(v.key)){v.preventDefault();slide(v.key=='ArrowRight'?1:-1)}});
+addEventListener('keydown',v=>{if(!/^Arrow(Left|Right)$/.test(v.key)||v.altKey||v.ctrlKey||v.metaKey||v.shiftKey||v.target.closest?.('input,textarea,select,#dock,#rd')||$('band').hidden||!$('scr')||!$('rd').hidden)return;
+ const b=$('scr').getBoundingClientRect();if(b.bottom<60||b.top>innerHeight-60)return;v.preventDefault();slide(v.key=='ArrowRight'?1:-1)});
 // Left open overnight, the band moves to the new day
 setInterval(()=>{if(today0()!=bandDay){band();show()}},6e4);
 // Front page
