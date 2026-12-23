@@ -134,7 +134,9 @@ const bad=[],step=async(name,f,must)=>{const keep=JSON.stringify([L,st]);try{awa
 for(const r of st.rambam)if(!L.R.some(x=>x[3]==r[3])&&!skip.has(r[3])){L.R.push(r.slice(0,5));if(r[5])L.LINKS[r[3]]=r[5]}
 const month=NOW.toISOString().slice(0,7);
 if(st.month!=month){await step('Texts of the maamarim',refreshTexts);st.month=month} // also keeps GitHub from pausing the schedule in a quiet stretch
-await step('Daily Maamar podcast',maamarim,1);await step('In-depth podcast',indepth,1);await step('Rambam feed on Chabad.org',rambamFeed,1);await step('Rambam pages on Chabad.org',rambamPages);
+await step('Daily Maamar podcast',maamarim,1);await step('In-depth podcast',indepth,1);await step('Rambam feed on Chabad.org',rambamFeed,1);
+// Chabad.org does not let programs read its list pages (it answered 403), so only its feed is used. If they allow it one day, set PAGES to 1.
+if(process.env.PAGES)await step('Rambam pages on Chabad.org',rambamPages);
 const first=s=>(s.match(/\d+/g)||[999]).map(Number),rank=r=>r[0]=='Introduction'?-1:P.ORDER.indexOf(r[1]);
 L.R=L.R.map((r,i)=>[r,i]).sort(([a,i],[b,j])=>{const d=rank(a)-rank(b);if(d)return d;if(a[1]!=b[1])return i-j;const x=first(a[2]),y=first(b[2]);for(let k=0;k<3;k++)if((x[k]||0)!=(y[k]||0))return(x[k]||0)-(y[k]||0);return i-j}).map(x=>x[0]);
 {const base=new Set(st.rambam.map(r=>r[3]));const old=new Set((before.match(/const R=\[\n[\s\S]*?\n\];/)||[''])[0].match(/"\d{7,8}"|"cdn:\d+"/g)?.map(x=>x.slice(1,-1)));st.rambam=L.R.filter(r=>(isC(r[3])||r[3].startsWith('cdn:'))&&(base.has(r[3])||!old.has(r[3])||Object.keys(L.LINKS).includes(r[3]))).map(r=>[...r.slice(0,5),...(L.LINKS[r[3]]?[L.LINKS[r[3]]]:[])])}
