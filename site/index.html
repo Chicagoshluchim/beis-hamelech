@@ -509,6 +509,8 @@ candles:[66,134].map(x=>`<path d="M${x-10} 66h20v54h-20z" fill="A"/><path d="M${
 // Zemanim, Shabbos and Yom Tov: two regular candles with a smaller one between them
 // Gemara: an open daf, the Gemara in the middle with the commentaries around it
 daf:`<path d="M14 24h172v132H14z" fill="A"/><path d="M20 30h76v119H20zM104 30h76v119h-76z" fill="G"/><path d="M26 36h28v10H41v63h49v34H26zM59 36h31v68H74V46H59zM110 36h28v10h-13v77h49v20h-64zM143 36h31v52h-16V46h-15z" fill="B"/><path d="M46 51h23v53H46zM130 51h23v42h21v25h-44z" fill="A"/><path d="M93 149h14v31l-7-6-7 6z" fill="B"/>`,
+// Sichos: a microphone
+mic:`<rect x="70" y="18" width="60" height="100" rx="30" fill="A"/><path d="M82 46h36M82 60h36M82 74h36" stroke="G" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M50 84v8a50 50 0 0 0 100 0v-8" stroke="B" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M95 142h10v26h-10z" fill="B"/><path d="M62 166h76v13H62z" fill="A"/>`,
 candles3:[[58,1],[100,.64],[142,1]].map(([x,k])=>`<g transform="translate(${x} 168) scale(${k})"><path d="M-10-102h20v54h-20z" fill="A"/><path d="M-22-48h44l-8 12h-9l4 26h14v10h-46v-10h14l4-26h-9z" fill="B"/>`+flame(0,-112)+'</g>').join(''),
 matzah:'<circle cx="100" cy="100" r="74" fill="A"/><circle cx="100" cy="100" r="66" fill="none" stroke="B" stroke-width="3"/>'+rep(7,r=>rep(7,c=>(r-3)**2+(c-3)**2<11?`<ellipse cx="${46+c*18}" cy="${46+r*18}" rx="3" ry="4.5" fill="B"/>`:'')),
 shofar:'<path d="M26 58c-4 46 26 86 78 90 34 3 58-12 74-42l-20-14c-10 18-26 26-46 23-32-4-50-28-54-62-3-14-29-12-32 5z" fill="A"/><path d="M178 106l-20-14" stroke="B" stroke-width="9" stroke-linecap="round"/><path d="M42 52c10-6 14-3 16 1M62 98l-16 14M84 122l-8 18" stroke="B" stroke-width="5" fill="none"/>',
@@ -640,7 +642,7 @@ addEventListener('keydown',v=>{if(!/^Arrow(Left|Right)$/.test(v.key)||v.altKey||
 // Left open overnight, the band moves to the new day
 setInterval(()=>{if(today0()!=bandDay){band();show()}},6e4);
 // Front page
-const homeV=()=>sec('Browse by subject','',tile('rambam','books','Rambam',num(R.length)+' by sefer')+tile('maamarim','fire','Maamarim',mms(M.length)+' by year')+tile('sichos','book','Sichos','Likkutei Sichos by chelek')+tile('seforim','torah','Seforim',SEFORIM.length?num(SEFORIM.length,'sefer','seforim'):'Coming soon')+tile('gemara','daf','Gemara &amp; Halacha',num(G.length))+tile('ask','deed','Ask the Rav','Send a question'),'tl f')
+const homeV=()=>sec('Browse by subject','',tile('rambam','books','Rambam',num(R.length)+' by sefer')+tile('maamarim','fire','Maamarim',mms(M.length)+' by year')+tile('sichos','mic','Sichos','Likkutei Sichos by chelek')+tile('seforim','torah','Seforim',SEFORIM.length?num(SEFORIM.length,'sefer','seforim'):'Coming soon')+tile('gemara','daf','Gemara &amp; Halacha',num(G.length))+tile('ask','deed','Ask the Rav','Send a question'),'tl f')
 +sec('Rambam by sefer','<a href="#rambam">Open Rambam</a>',sef(),'tl sv')
 +sec('Maamarim by year','<a href="#maamarim">Open maamarim</a>',chips(yl(years.filter(y=>y!='Other')),'','big'),'')
 +sec('Sichos by chelek','<a href="#sichos">Open sichos</a>',chips(sCH(),'','big'),'')
