@@ -554,6 +554,41 @@ coins:rep(4,i=>`<ellipse cx="66" cy="${152-i*17}" rx="42" ry="13" fill="${i%2?'A
 rings:'<circle cx="76" cy="112" r="46" fill="none" stroke="A" stroke-width="15"/><circle cx="128" cy="112" r="46" fill="none" stroke="B" stroke-width="15"/><path d="M76 48l14-20 14 0-14 0-14-0-14 0z" fill="A"/>',
 // Purim: an unrolled megillah on its one roller
 megillah:`<path d="M37 18h10v164h-10z" fill="A"/><circle cx="42" cy="16" r="8" fill="A"/><circle cx="42" cy="184" r="8" fill="A"/><path d="M42 52C74 36 98 40 118 52S160 68 186 50V140C160 158 138 156 118 144S74 128 42 144z" fill="A"/><path d="M27 38h30a6 6 0 0 1 6 6v112a6 6 0 0 1-6 6H27a6 6 0 0 1-6-6V44a6 6 0 0 1 6-6z" fill="B"/><path d="M76 62c10-3 20-2 30 3M126 72c12 6 24 7 38 2M76 77c10-3 20-2 30 3M126 87c12 6 24 7 38 2M76 92c10-3 20-2 30 3M126 102c12 6 24 7 38 2M76 107c10-3 20-2 30 3M126 117c12 6 24 7 38 2M76 122c6-2 10-2 15 0M126 132c6 3 12 5 18 4" stroke="G" stroke-width="5" stroke-linecap="round" fill="none"/>`,
+// The maamarim: each from the words of its dibur hamaschil
+garden:'<path d="M24 176V96a76 76 0 0 1 152 0v80h-20V96a56 56 0 0 0-112 0v80z" fill="A"/>'+[[100,84,1.15],[70,122,.9],[130,122,.9]].map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 8V${(174-y)/s}" stroke="A" stroke-width="6"/>${rep(6,i=>`<ellipse cx="0" cy="-13" rx="7" ry="11" transform="rotate(${i*60})" fill="B"/>`)}<circle r="6" fill="A"/></g>`).join('')+'<path d="M14 172h172v10H14z" fill="B"/>',
+field:'<path d="M58 78L50 24l28 22 22-36 22 36 28-22-8 54z" fill="B"/><path d="M58 84h84v11H58z" fill="A"/>'+rep(7,i=>`<g transform="translate(${28+i*24} ${i%2?4:0})"><path d="M0 128v56" stroke="A" stroke-width="5"/>${rep(3,j=>`<ellipse cx="-6" cy="${128+j*13}" rx="4.5" ry="8" transform="rotate(-28 -6 ${128+j*13})" fill="A"/><ellipse cx="6" cy="${128+j*13}" rx="4.5" ry="8" transform="rotate(28 6 ${128+j*13})" fill="A"/>`)}<ellipse cy="114" rx="4.5" ry="9" fill="A"/></g>`),
+people:[[38,74,.82,'B'],[162,74,.82,'B'],[69,62,.95,'A'],[131,62,.95,'A'],[100,46,1.12,'B']].map(([x,y,s,c])=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-25 ${(172-y)/s}V48a25 25 0 0 1 50 0V${(172-y)/s}z" fill="${c}" stroke="G" stroke-width="5"/><circle r="17" fill="${c}" stroke="G" stroke-width="5"/></g>`).join('')+'<path d="M14 170h172v10H14z" fill="A"/>',
+path:'<path d="M10 92l46-52 34 36 30-44 70 60z" fill="B"/><path d="M10 92h180v88H10z" fill="A"/><path d="M104 92c-26 10-30 18 0 28s26 28-46 60h64c44-32 52-50 14-64-24-9-34-14-20-24z" fill="G"/>',
+chuppah:'<path d="M20 40c50-22 110-22 160 0v26c-13 12-27 12-40 0-13 12-27 12-40 0-13 12-27 12-40 0-13 12-27 12-40 0z" fill="A"/><path d="M26 62h10v112H26zM164 62h10v112h-10z" fill="B"/><circle cx="31" cy="30" r="8" fill="B"/><circle cx="169" cy="30" r="8" fill="B"/><circle cx="100" cy="124" r="24" fill="none" stroke="B" stroke-width="11"/><path d="M14 172h172v10H14z" fill="A"/>',
+flamesea:flame(100,92,2.7)+'<path d="M100 60c11 16 14 24 14 33a14 14 0 0 1-28 0c0-9 5-16 14-33z" fill="A"/>'+rep(3,i=>`<path d="M10 ${142+i*18}q15-16 30 0t30 0 30 0 30 0 30 0 30 0" stroke="${i==1?'B':'A'}" stroke-width="9" stroke-linecap="round" fill="none"/>`),
+freed:'<g transform="rotate(-24 100 104)"><rect x="4" y="84" width="62" height="40" rx="20" fill="none" stroke="A" stroke-width="13"/><path d="M76 84h-14M76 124h-14" stroke="G" stroke-width="0"/><path d="M92 84H78a20 20 0 0 0 0 40h10" stroke="B" stroke-width="13" stroke-linecap="round" fill="none"/><path d="M112 84h12a20 20 0 0 1 0 40h-16" stroke="B" stroke-width="13" stroke-linecap="round" fill="none"/><rect x="134" y="84" width="62" height="40" rx="20" fill="none" stroke="A" stroke-width="13"/></g><path d="M82 52L74 32M104 46V24M126 50l10-18" stroke="A" stroke-width="8" stroke-linecap="round"/>',
+grapes:'<path d="M12 34h176v11H12z" fill="A"/><path d="M100 44v22" stroke="A" stroke-width="8"/><path d="M104 60c20-20 48-14 54 6-18 14-42 12-54-6z" fill="A"/>'+[4,5,4,3,2,1].map((n,r)=>rep(n,i=>`<circle cx="${100+(i-(n-1)/2)*23}" cy="${78+r*18}" r="12" fill="B" stroke="G" stroke-width="2.5"/>`)).join(''),
+man:'<path d="M62 96h76c18 14 26 30 26 46 0 18-12 32-28 36H64c-16-4-28-18-28-36 0-16 8-32 26-46z" fill="A"/><path d="M56 84h88v14H56z" fill="B"/><path d="M50 132h100" stroke="B" stroke-width="8"/>'+[[58,30],[100,20],[142,30],[78,54],[122,54],[36,60],[164,60]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="8" fill="B"/>`).join(''),
+oil:'<g transform="translate(66 66) rotate(38)"><path d="M-14-52h28v14l-5 8v8c20 9 28 24 28 40 0 20-12 32-26 35h-22c-14-3-26-15-26-35 0-16 8-31 28-40v-8l-5-8z" fill="A"/><path d="M-20-6c-24-14-32 26-14 34" stroke="A" stroke-width="8" fill="none"/><path d="M-36 14h72" stroke="B" stroke-width="7"/></g><path d="M112 34c14 6 16 24 16 82" stroke="B" stroke-width="9" stroke-linecap="round" fill="none"/>'+[[34,.72],[84,.72],[134,1]].map(([x,s])=>`<path transform="translate(${x} 178) scale(${s})" d="M-24-54h48l-4 12c8 8 10 16 8 26-2 8-6 13-12 16h-32c-6-3-10-8-12-16-2-10 0-18 8-26z" fill="${s==1?'A':'B'}"/>`).join(''),
+home:'<path d="M96 60l44-38 44 38v52H96z" fill="A"/><path d="M88 64l52-46 52 46" stroke="B" stroke-width="10" fill="none"/><path d="M128 78h24v34h-24z" fill="G"/><path d="M128 112h24c4 22-14 26-46 30-38 5-38 16-20 38H30c-16-32 0-50 42-55 36-4 56-2 56-13z" fill="B"/>',
+world:'<circle cx="100" cy="100" r="74" fill="A"/><path d="M26 100h148M37 62h126M37 138h126M100 26v148M100 26c-46 40-46 108 0 148M100 26c46 40 46 108 0 148" stroke="G" stroke-width="4" fill="none"/><path d="M22 160A98 98 0 0 1 60 11M178 40a98 98 0 0 1-38 149" stroke="B" stroke-width="9" stroke-linecap="round" fill="none"/>',
+ladder:'<path d="M58 182L88 40M142 182L112 40" stroke="A" stroke-width="11" stroke-linecap="round"/>'+rep(7,i=>`<path d="M${84-i*3.9} ${60+i*18.5}h${32+i*7.8}" stroke="A" stroke-width="8"/>`)+'<path d="M52 52a18 18 0 0 1 8-34 26 26 0 0 1 46-6 22 22 0 0 1 36 8 17 17 0 0 1 4 32z" fill="B"/>',
+lamp:'<path d="M24 104c30 6 50-6 78-6 30 0 44 14 74 8-4 34-30 52-62 54v10h18v12H68v-12h18v-10c-34-2-58-22-62-56z" fill="A"/><path d="M40 122c-30-4-32 30 2 30" stroke="A" stroke-width="9" fill="none"/>'+flame(164,84,1.9)+'<path d="M60 126h80" stroke="B" stroke-width="7" stroke-linecap="round"/>',
+chanukiah:'<path d="M20 78a80 66 0 0 0 160 0M40 78a60 48 0 0 0 120 0M60 78a40 31 0 0 0 80 0M80 78a20 14 0 0 0 40 0M100 62v104" stroke="A" stroke-width="7" fill="none"/><path d="M66 164h68v14H66z" fill="A"/>'+rep(9,i=>{const x=20+i*20,y=i==4?54:70;return `<path d="M${x-6} ${y}h12v9h-12z" fill="A"/>`+flame(x,y-9,.6)}),
+stars:[[100,58,30,'B'],[44,44,15,'A'],[156,44,15,'A'],[30,102,18,'A'],[170,102,18,'A'],[72,118,16,'A'],[128,118,16,'A'],[42,156,14,'B'],[158,156,14,'B'],[100,160,20,'A']].map(([x,y,r,c])=>`<path transform="translate(${x} ${y}) scale(${r/20})" d="M0-20L5.5-6.5 20-6 8.6 3.2 12.4 17 0 9-12.4 17-8.6 3.2-20-6-5.5-6.5z" fill="${c}"/>`).join(''),
+sea:'<path d="M12 26c40-14 66 2 62 34-4 34-10 70 2 106H12zM188 26c-40-14-66 2-62 34 4 34 10 70-2 106h64z" fill="A"/><path d="M26 58q14-12 28 0M24 86q16-12 32 0M24 114q16-12 32 0M24 142q16-12 32 0M146 58q14-12 28 0M144 86q16-12 32 0M144 114q16-12 32 0M144 142q16-12 32 0" stroke="G" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M90 72h20l16 110H74z" fill="B"/>',
+cow:'<path d="M46 74h92c10 0 16 6 18 14l4 40h-12v44h-16v-38H72v38H56v-38c-12-4-18-16-18-32 0-12 2-22 8-28z" fill="B"/><path d="M42 82c-20 4-18 34-22 52" stroke="B" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M132 58h40l14 34c2 10-6 16-16 14l-24-4c-12-4-18-24-14-44z" fill="A"/><path d="M134 60c-12-6-14-16-8-26M168 60c12-6 14-16 8-26" stroke="A" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="156" cy="76" r="4" fill="G"/><path d="M90 134h22v10H90z" fill="A"/>',
+sand:'<path d="M10 118c50-34 120-34 180-8v72H10z" fill="B"/>'+[[40,132],[66,120],[96,114],[128,116],[158,122],[54,152],[84,142],[114,140],[146,146],[172,150],[36,170],[70,170],[100,164],[130,168],[160,172]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="G"/>`).join('')+rep(3,i=>`<path d="M10 ${38+i*20}q15-14 30 0t30 0 30 0 30 0 30 0 30 0" stroke="A" stroke-width="8" stroke-linecap="round" fill="none"/>`),
+basket:'<path d="M46 100a54 62 0 0 1 108 0" stroke="A" stroke-width="10" fill="none"/>'+[[62,88,17,'B'],[138,88,17,'B'],[100,80,21,'B'],[80,98,16,'A'],[122,98,16,'A']].map(([x,y,r,c])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="G" stroke-width="4"/>`).join('')+'<path d="M28 104h144l-18 72H46z" fill="A"/><path d="M36 124h128M42 144h116M46 162h108" stroke="B" stroke-width="7"/><path d="M92 62l8-14 8 14z" fill="A"/>',
+well:'<path d="M36 74h12v52H36zM152 74h12v52h-12z" fill="A"/><path d="M100 20l84 50v12H16V70z" fill="B"/><path d="M100 82v22" stroke="A" stroke-width="5"/><path d="M84 102h32l-5 26H89z" fill="B"/><path d="M26 126h148v14H26z" fill="B"/><path d="M34 140h132v42H34z" fill="A"/><path d="M34 160h132M66 140v20M100 160v22M134 140v20" stroke="G" stroke-width="4"/>',
+heavens:'<circle cx="66" cy="74" r="28" fill="B"/>'+rep(8,i=>`<path d="M66 34V20" stroke="B" stroke-width="8" stroke-linecap="round" transform="rotate(${i*45} 66 74)"/>`)+'<path d="M160 74a32 32 0 1 0 12 48 27 27 0 0 1-12-48z" fill="A"/><path d="M136 22l4 10 10 4-10 4-4 10-4-10-10-4 10-4zM178 40l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="B"/><path d="M10 182l44-50 26 28 28-38 26 34 18-18 38 44z" fill="A"/>',
+tent:'<path d="M100 36L182 168H18z" fill="A"/><path d="M100 62c-4 40-16 76-32 106h64c-16-30-28-66-32-106z" fill="G"/><path d="M100 62c-6 40-24 76-46 106h20c14-30 22-66 26-106zM100 62c6 40 24 76 46 106h-20c-14-30-22-66-26-106z" fill="B"/><path d="M92 20l8 18 8-18M10 168h180" stroke="B" stroke-width="8" stroke-linecap="round" fill="none"/>',
+sarah:'<path d="M100 44L186 168H14z" fill="A"/><path d="M100 72L142 168H58z" fill="G"/><path d="M93 130h14v38H93z" fill="A"/>'+flame(100,116,1)+'<path d="M58 40a14 14 0 0 1 8-26 22 22 0 0 1 38-4 18 18 0 0 1 32 6 13 13 0 0 1 4 24z" fill="B"/><path d="M8 168h184v10H8z" fill="B"/>',
+pyramids:'<circle cx="160" cy="44" r="18" fill="B"/><path d="M78 48L156 158H0z" fill="A"/><path d="M78 48L156 158h-52z" fill="B"/><path d="M146 92l46 66h-36l-25-36z" fill="A"/><path d="M8 170q14-10 28 0t28 0 28 0 28 0 28 0 28 0" stroke="B" stroke-width="7" stroke-linecap="round" fill="none"/>',
+skyfield:'<path d="M50 72a22 22 0 0 1 8-42 32 32 0 0 1 58-10 26 26 0 0 1 40 16 19 19 0 0 1-4 36z" fill="A"/><path d="M62 84l-10 32M88 84l-4 32M114 84l4 32M140 84l10 32" stroke="B" stroke-width="8" stroke-linecap="round"/><path d="M10 146c56-24 124-24 180 0v36H10z" fill="A"/><path d="M28 172c20-16 32-20 44-24M76 176c4-14 10-22 14-28M124 176c-4-14-10-22-14-28M172 172c-20-16-32-20-44-24" stroke="B" stroke-width="6" stroke-linecap="round" fill="none"/>',
+ohel:'<path d="M62 46a18 18 0 0 1 8-34 26 26 0 0 1 44-4 22 22 0 0 1 32 10 15 15 0 0 1 0 28z" fill="B"/><path d="M22 64h156v18H22z" fill="A"/><path d="M28 82h30v88H28zM142 82h30v88h-30z" fill="A"/>'+rep(4,i=>`<path d="M${62+i*20} 82h16v88h-16z" fill="B"/>`)+'<path d="M14 170h172v12H14z" fill="A"/>',
+lots:'<path d="M58 40l24-8 10 44-22 6zM96 28h24v50H96zM128 38l24 10-18 42-20-10z" fill="B"/><path d="M66 50l12-4M102 42h12M102 54h12M134 54l12 5" stroke="G" stroke-width="4"/><path d="M44 78h112v14H44z" fill="A"/><path d="M54 92h92c14 14 20 28 20 42 0 22-16 36-34 42H68c-18-6-34-20-34-42 0-14 6-28 20-42z" fill="A"/><path d="M36 128h128" stroke="B" stroke-width="9"/>',
+vines:'<circle cx="100" cy="60" r="44" fill="B"/><path d="M8 124c50-30 134-30 184 0v58H8z" fill="A"/>'+[[36,138],[78,128],[122,128],[164,138]].map(([x,y])=>`<path d="M${x} ${y-16}v50" stroke="B" stroke-width="5"/>`+[[-8,0],[8,0],[-4,11],[4,11],[0,21]].map(([a,b])=>`<circle cx="${x+a}" cy="${y+b}" r="6.5" fill="G"/>`).join('')).join(''),
+jericho:'<path d="M20 44h22v16h18V44h22v16h18V44h22v16h18V44h22v16h18v122H20z" fill="A"/><path d="M80 114V94a20 20 0 0 1 40 0v20z" fill="G"/><path d="M34 82h24M142 82h24M34 142h24M142 150h24M56 162h24" stroke="G" stroke-width="5" stroke-linecap="round"/><path d="M100 104c-10 18 10 30 0 46s6 22 0 36" stroke="B" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M74 112h52v9H74z" fill="B"/>',
+cloudsun:'<circle cx="124" cy="72" r="34" fill="B"/>'+rep(10,i=>`<path d="M124 26V10" stroke="B" stroke-width="8" stroke-linecap="round" transform="rotate(${i*36} 124 72)"/>`)+'<path d="M46 168a32 32 0 0 1 4-64 44 44 0 0 1 82-8 34 34 0 0 1 44 34 27 27 0 0 1-8 38z" fill="A" stroke="G" stroke-width="7"/>',
+hourglass:'<path d="M42 18h116v16H42zM42 166h116v16H42z" fill="A"/><path d="M54 34h92c0 34-14 50-34 66 20 16 34 32 34 66H54c0-34 14-50 34-66-20-16-34-32-34-66z" fill="A"/><path d="M66 48h68c-3 20-16 32-34 45-18-13-31-25-34-45zM64 158c4-20 20-26 36-42 16 16 32 22 36 42z" fill="G"/><path d="M76 66h48c-6 10-14 18-24 25-10-7-18-15-24-25zM72 158c6-12 18-16 28-26 10 10 22 14 28 26z" fill="B"/><path d="M100 90v46" stroke="B" stroke-width="5"/>',
+lion:rep(14,i=>`<path d="M78 48L100 8l22 40z" fill="B" transform="rotate(${i*25.71} 100 100)"/>`)+'<circle cx="100" cy="100" r="64" fill="B"/><circle cx="62" cy="62" r="14" fill="A"/><circle cx="138" cy="62" r="14" fill="A"/><path d="M58 88c0-28 18-38 42-38s42 10 42 38c0 34-18 58-42 58S58 122 58 88z" fill="A"/><circle cx="82" cy="90" r="6" fill="G"/><circle cx="118" cy="90" r="6" fill="G"/><path d="M88 106h24l-12 13z" fill="G"/><path d="M100 118v8c-4 8-14 8-18 2M100 126c4 8 14 8 18 2" stroke="G" stroke-width="4.5" stroke-linecap="round" fill="none"/>',
+olive:'<path d="M20 160C60 140 120 100 172 26" stroke="A" stroke-width="7" stroke-linecap="round" fill="none"/>'+[[44,120,40],[86,92,30],[124,52,20],[74,166,-68],[118,132,-62],[156,88,-54]].map(([x,y,a])=>`<path transform="translate(${x} ${y}) rotate(${a})" d="M0-30C13-14 13 14 0 30-13 14-13-14 0-30z" fill="A"/>`).join('')+[[72,116],[108,88],[96,152],[140,112]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="11" ry="15" transform="rotate(-20 ${x} ${y})" fill="B" stroke="G" stroke-width="3"/>`).join(''),
 deed:'<path d="M44 22h112v144H44z" fill="A"/><path d="M32 160h136v18H32z" fill="B"/>'+rep(8,i=>`<path d="M60 ${44+i*13}h${i==7?34:80}" stroke="G" stroke-width="4"/>`),
 crown:'<path d="M30 138L20 62l42 34 38-58 38 58 42-34-10 76z" fill="A"/><path d="M30 146h140v20H30z" fill="B"/><circle cx="20" cy="56" r="9" fill="B"/><circle cx="100" cy="32" r="10" fill="B"/><circle cx="180" cy="56" r="9" fill="B"/>',
 tablets:'<path d="M22 166V72a37 37 0 0 1 74 0v94zM104 166V72a37 37 0 0 1 74 0v94z" fill="A"/>'+rep(5,i=>`<path d="M40 ${78+i*17}h38M122 ${78+i*17}h38" stroke="B" stroke-width="6"/>`),
@@ -572,16 +607,73 @@ const hash=s=>[...s].reduce((h,c)=>Math.imul(h^c.charCodeAt(),16777619)>>>0,2166
 const pickArt=(topic,sect)=>WORDS.find(w=>w[0].test(topic||''))?.[1]||SECT[sect]||'books';
 const paint=(a,A,B,G)=>ART[a].replace(/"A"/g,`"${A}"`).replace(/"B"/g,`"${B}"`).replace(/"G"/g,`"${G}"`);
 const icon=a=>`<svg viewBox="0 0 200 200" aria-hidden="true">${paint(a,'currentColor','var(--b)','var(--g)')}</svg>`;
-function thumb({title,sub='',topic='',sect='',pal},btn){
+// Each maamar's picture: from the yom tov it was said on, otherwise from its dibur hamaschil
+const MART={};for(const [a,l] of Object.entries({
+garden:'5710-0510 5711-0510 5717-0425 5726-0510 5746-0510',
+megillah:'5711-0614 5711-0640 5713-0644 5713-0645 5738-0614',
+fire:'5711-0818 5719-0815 5729-0818 5730-0817 5730-0818 5745-0818',
+field:'5712-1129 5726-1126 5726-1127 5732-1200 5732-1201',
+people:'5712-1223 5729-0309',
+path:'5714-1129 5726-0825 5738-0211',
+chuppah:'5714-1213 5741-1213',
+flamesea:'5717-0229 5738-0204 5738-0205',
+freed:'5717-1012 5717-1015 5726-0319',
+grapes:'5719-0928',
+mikdash:'5722-1028',
+man:'5723-1120',
+oil:'5725-0218 5746-0220',
+shofar:'5726-0102 5743-0100 5743-0102',
+home:'5726-0106 5738-0310',
+lulav:'5726-0116 5727-0116',
+torah:'5726-0123 5727-0123 5737-0123',
+world:'5726-0225',
+ladder:'5726-0310',
+lamp:'5726-0321 5726-0322',
+chanukiah:'5726-0324 5727-0330',
+stars:'5726-0427',
+sea:'5726-0515',
+coins:'5726-0529',
+cow:'5726-0650',
+moon:'5726-0657 5726-0712 5726-0713 5727-0202',
+matzah:'5726-0722 5738-0711',
+altar:'5726-0726 5731-0711',
+sand:'5726-0902',
+tablets:'5726-0906 5726-0907',
+basket:'5726-1218',
+well:'5727-0106',
+sun:'5727-0125',
+heavens:'5727-0126',
+book:'5727-0313',
+tent:'5727-0320',
+pyramids:'5727-0411',
+crown:'5727-1120 5732-0407',
+skyfield:'5727-1218',
+menorah:'5729-0921 5734-0915',
+sarah:'5730-0225 5745-0220',
+tree:'5731-0515 5746-0515',
+ohel:'5732-0703',
+lots:'5735-1016',
+vines:'5735-1115',
+jericho:'5736-0317',
+scales:'5736-1104',
+cloudsun:'5737-0220',
+hourglass:'5738-0225',
+lion:'5738-0410',
+gavel:'5738-0528',
+olive:'5741-0610'}))for(const k of l.split(' '))MART[k]=a;
+// A new maamar that is not listed yet: the yom tov by its date. Otherwise the words of its title decide
+const YT=[[100,102,'shofar'],[115,121,'lulav'],[122,123,'torah'],[325,403,'chanukiah'],[515,515,'tree'],[614,615,'megillah'],[644,645,'megillah'],[715,722,'matzah'],[818,818,'fire'],[906,907,'tablets']];
+const mArt=m=>MART[m[0]+'-'+m[1]]||YT.find(([a,b])=>+m[1]>=a&&+m[1]<=b)?.[2]||'';
+function thumb({title,sub='',topic='',sect='',pal,art},btn){
  const [g,p,A,B,t]=PAL[(pal??hash(sect||title))%PAL.length],n=title.length,long=Math.max(...title.split(/[ -]/).map(w=>w.length));
- return `<span class="th" style="--g:${g};--t:${t};--b:${B};--fs:${Math.min(n<10?14:n<17?10.6:n<28?8.6:7.2,58/long).toFixed(1)}cqw"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M190 0h130v180H190z" fill="${p}"/><g transform="translate(200 35) scale(.55)">${paint(pickArt(topic,sect),A,B,p)}</g></svg><span class="k" aria-hidden="true"><span class="m">${e(title)}</span>${sub?`<span class="o">${e(sub)}</span>`:''}</span>${btn?'<span class="pb" aria-hidden="true"><svg class="py" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="pa" viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></span>':''}</span>`;
+ return `<span class="th" style="--g:${g};--t:${t};--b:${B};--fs:${Math.min(n<10?14:n<17?10.6:n<28?8.6:7.2,58/long).toFixed(1)}cqw"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M190 0h130v180H190z" fill="${p}"/><g transform="translate(200 35) scale(.55)">${paint(art||pickArt(topic,sect),A,B,p)}</g></svg><span class="k" aria-hidden="true"><span class="m">${e(title)}</span>${sub?`<span class="o">${e(sub)}</span>`:''}</span>${btn?'<span class="pb" aria-hidden="true"><svg class="py" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="pa" viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></span>':''}</span>`;
 }
 /* ---------- Cards ---------- */
 const reg={};let rid=0,cur=null;
 const short=p=>p.replace(/^Chapters? /,'').replace(/, Halachas? /,':').replace(/-/g,'\u2013');
 // Every class becomes one record: tag, heading, line below, thumbnail, and its recordings
 const rRec=r=>({k:r[3],tag:r[1],h:r[4]||r[2],s:r[4]?r[2]:'',full:r[1]+', '+r[2]+(r[4]?': '+r[4]:''),th:{title:r[1],sub:/^Ch/.test(r[2])&&r[2]!='Charoses'?short(r[2]):'',topic:r[4],sect:r[1]},parts:[['1',r[3]]]});
-const mRec=m=>{const parts=m[4].split(' ').map(p=>p.split('=')),yr=m[0]=='Other'?'':m[0],sh=m[2].replace(/^(Motzaei )?Shabbos Parshas |^Parshas |, (Mevorchim|eve of|parshas|Parshas|\d).*$| \(series.*/g,'').replace(/, (first|second) maamar/,'').replace(/, (from the|Yehafech).*/,'').replace(' Yehafech L\'simchah','');return{k:parts[0][1],kind:'m',tag:yr?'Maamar '+yr:'Maamar',meta:num(parts.length,'part','parts'),h:m[2],s:m[3],full:m[2]+(yr?', '+yr:''),th:{title:sh,sub:yr,topic:m[2].replace(/Shabbos Parshas|Motzaei|^Parshas/g,''),sect:'',pal:hash(sh+yr)},parts}};
+const mRec=m=>{const parts=m[4].split(' ').map(p=>p.split('=')),yr=m[0]=='Other'?'':m[0],sh=m[2].replace(/^(Motzaei )?Shabbos Parshas |^Parshas |, (Mevorchim|eve of|parshas|Parshas|\d).*$| \(series.*/g,'').replace(/, (first|second) maamar/,'').replace(/, (from the|Yehafech).*/,'').replace(' Yehafech L\'simchah','');return{k:parts[0][1],kind:'m',tag:yr?'Maamar '+yr:'Maamar',meta:num(parts.length,'part','parts'),h:m[2],s:m[3],full:m[2]+(yr?', '+yr:''),th:{title:sh,sub:yr,topic:m[2].replace(/Shabbos Parshas|Motzaei|^Parshas/g,''),sect:'',pal:hash(sh+yr),art:mArt(m)},parts}};
 const gRec=g=>({k:g[2],kind:'h',tag:g[3]?'Gemara':'Halacha',h:g[3]&&g[1]||g[0],s:g[3]&&g[1]?g[0]:g[3]?'':g[1],full:g[0],th:{title:g[0].replace('The concept of i','I'),topic:g[1],sect:g[3]?'daf':'Introduction',pal:G.length-1-G.indexOf(g)},parts:[['1',g[2]]]});
 const SART={'Lech Lecha':'moon',Toldos:'water',Miketz:'wheat',Bo:'tefillin',Terumah:'mikdash',Tazria:'house',Emor:'candles3',Behar:'tree',Naso:'torah',Chukas:'water',Balak:'tree',Matos:'deed',Masei:'house',Eikev:'wheat',Shoftim:'scales',Savo:'wheat',Vayeilech:'torah',"Asarah B'Teves":'mikdash','Parshas Zachor':'crown',Nissan:'moon','12-13 Tammuz':'fire',Pesach:'matzah',Sukkos:'lulav',Chanukah:'menorah'};SECT.daf='daf';for(const k in SART)SECT['s '+k]=SART[k];
 const sRec=x=>({k:x[3],kind:'s',tag:'Sicha',h:x[1]+(x[2]?', Sicha '+x[2]:''),s:'Likkutei Sichos, chelek '+x[0],full:'Likkutei Sichos, chelek '+x[0]+', '+x[1]+(x[2]?', sicha '+x[2]:''),th:{title:x[1],sub:'Chelek '+x[0],topic:SART[x[1]]?'':x[1],sect:'s '+x[1],pal:hash(x[1]+x[0])},parts:[['1',x[3]]]});
