@@ -160,7 +160,7 @@ footer{border-top:1px solid var(--line);padding-block:44px}footer .w{display:gri
 #dock:not(.em):not(.full):not(.er) .dk{grid-template-columns:minmax(0,1fr) auto auto}#dock:not(.em):not(.full) .xt{display:flex!important;order:2}#dock:not(.em):not(.full) #ce{order:3}#dock:not(.em):not(.full):not(.er) .xt>:not([data-c=text]){display:none}#dock .xt [data-c=text]{margin:0;padding:0 11px}#dock:not(.full) .np{gap:11px}}
 @media(max-width:480px){#dock:not(.full) .np .a{display:none}#rdh .nw:not(.pd){font-size:15px}}
 </style>
-<footer><div class="w"><div><b>Beis HaMelech</b><p>Classes by Rabbi Moshe Perlstein. Recordings are streamed from Chabad.org, Transistor, Project Likkutei Sichos and Project Melukat.</p></div><ul><li><a href="#rambam">Rambam</a></li><li><a href="#maamarim">Maamarim</a></li><li><a href="#sichos">Sichos</a></li><li><a href="#seforim">Seforim</a></li><li><a href="#gemara">Gemara &amp; Halacha</a></li></ul><ul><li><a href="#ask">Ask the Rav</a></li><li><a href="mailto:rabbi@lmchicago.org">rabbi@lmchicago.org</a></li></ul></div></footer>
+<footer><div class="w"><div><b>Beis HaMelech</b><p>Classes by Rabbi Moshe Perlstein. Recordings are streamed from Chabad.org, YouTube, Transistor, Project Likkutei Sichos and Project Melukat.</p></div><ul><li><a href="#rambam">Rambam</a></li><li><a href="#maamarim">Maamarim</a></li><li><a href="#sichos">Sichos</a></li><li><a href="#seforim">Seforim</a></li><li><a href="#gemara">Gemara &amp; Halacha</a></li></ul><ul><li><a href="#ask">Ask the Rav</a></li><li><a href="mailto:rabbi@lmchicago.org">rabbi@lmchicago.org</a></li></ul></div></footer>
 <style>
 @media(max-width:860px){
 .top .w{flex-wrap:wrap;gap:0 12px;padding-block:10px}.mb{display:flex;gap:4px;margin-left:auto;margin-right:-10px}.mb button,#nx{width:48px;height:48px;display:grid;place-items:center}.mb svg,#nx svg{width:27px;height:27px;fill:currentColor}
@@ -239,8 +239,17 @@ h1,h2,h3,b,strong{font-variant-numeric:lining-nums}
 @media(max-width:860px){.sl{border-radius:16px}.sl::after{border-radius:7px}#dock.full :is(#q2,#sp2){border-radius:16px 16px 0 0}#dock.full .np .th{border-radius:10px}}
 </style>
 <section id="rd" aria-label="Text of this class" hidden><div class="rdt"><div id="rdh"></div><button id="rdx" aria-label="Close the text"><svg viewBox="0 0 24 24"><path d="m6.4 5 5.6 5.6L17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4z"/></svg></button></div><div id="rdb" tabindex="0"></div></section>
+<dialog id="vd" aria-labelledby="vh"><div class="vt"><div><b id="vh"></b><small id="vs"></small></div><button id="vx" aria-label="Close video"><svg viewBox="0 0 24 24"><path d="m6.4 5 5.6 5.6L17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4z"/></svg></button></div><div id="vb"></div><a id="vy" target="_blank" rel="noopener">Open on YouTube</a></dialog>
+<style>
+#vd{width:min(960px,calc(100vw - 32px));max-width:none;padding:0;border:0;border-radius:14px;background:#2F1C12;color:#FCFAF6;overflow:hidden}#vd::backdrop{background:#1a0d07c7}
+@media(min-width:961px) and (max-width:1200px){.top .w{flex-wrap:nowrap}.top nav{gap:13px}.top input,.top input:focus{width:100px;min-width:70px}.top .x{display:none}}@media(min-width:1201px) and (max-width:1500px){.top nav{gap:15px}.top nav a{font-size:15.5px}.top input,.top input:focus{width:120px}}
+.vt{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:14px 10px 14px 22px}.vt b{display:block;font:400 21px/1.25 var(--serif)}.vt small{display:block;margin-top:3px;font-size:15px;color:#DCCDB5}#vx{flex:none;width:48px;height:48px;display:grid;place-items:center;color:#FCFAF6}#vx svg{width:26px;height:26px;fill:currentColor}
+#vb{aspect-ratio:16/9;background:#1a0d07;display:grid;place-items:center}#vb iframe{width:100%;height:100%;border:0}#vb p{max-width:30em;margin:0;padding:24px;text-align:center;font-size:19px;line-height:1.5}
+#vy{display:inline-block;padding:14px 22px 16px;color:#E4C27C;font-size:16px}#wv2{display:block;margin-top:4px;color:#E4C27C;font-size:14px;text-decoration:underline;text-underline-offset:3px}#wv2[hidden]{display:none}
+.av{display:flex;gap:8px;margin-top:12px}.av button{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:10px;font-weight:600;font-size:15.5px;color:var(--green)}.av button:hover{background:var(--green);color:#FCFAF6}
+</style>
 <aside id="dock" aria-label="Player" hidden><button id="dn"><svg class="i" viewBox="0 0 24 24"><path d="M4.6 8.2 12 15.6l7.4-7.4 1.4 1.4L12 18.4 3.2 9.6z"/></svg>Close player</button><div class="dk">
-<div class="np"><div class="a" id="dt"></div><div class="x1"><b id="now"></b><small id="sub"></small><a id="cr" target="_blank" rel="noopener" hidden>Courtesy of Chabad.org</a></div></div>
+<div class="np"><div class="a" id="dt"></div><div class="x1"><b id="now"></b><small id="sub"></small><a id="cr" target="_blank" rel="noopener" hidden>Courtesy of Chabad.org</a><button id="wv2" hidden>Watch the video</button></div></div>
 <div id="ce"><div class="tr aud"><button data-c="prev" aria-label="Previous"><svg class="i" viewBox="0 0 24 24"><path d="M5 5h2.4v14H5zM19 5v14L8.6 12z"/></svg></button><button data-c="back" aria-label="Back 15 seconds"><svg class="i" viewBox="0 0 24 24"><path d="M12 4.2V1L7 5.2l5 4.2V6.2a7 7 0 1 1-7 7H3a9 9 0 1 0 9-9z"/><text x="12" y="16.4" font-size="7.6" font-weight="700" font-family="Arial" text-anchor="middle">15</text></svg></button><button class="pp" data-c="play" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor"><path id="ppi" d="M8 5v14l11-7z"/></svg></button><button data-c="fwd" aria-label="Forward 30 seconds"><svg class="i" viewBox="0 0 24 24"><path d="M12 4.2V1l5 4.2-5 4.2V6.2a7 7 0 1 0 7 7h2a9 9 0 1 1-9-9z"/><text x="12" y="16.4" font-size="7.6" font-weight="700" font-family="Arial" text-anchor="middle">30</text></svg></button><button data-c="next" aria-label="Next"><svg class="i" viewBox="0 0 24 24"><path d="M16.6 5H19v14h-2.4zM5 5l10.4 7L5 19z"/></svg></button></div>
 <div class="sk aud"><span id="t0">0:00</span><input class="rg" id="sk" type="range" min="0" max="1000" value="0" aria-label="Position"><span id="t1">0:00</span></div><div id="pl"></div><p id="no" role="status" hidden></p></div>
 <div class="xt"><button data-c="text" aria-expanded="false" aria-label="Show the text">Text</button><button class="aud" data-c="speed" aria-haspopup="true" aria-expanded="false" aria-label="Playback speed">1x</button><button class="aud mu" data-c="mute" aria-label="Mute"><svg class="i" viewBox="0 0 24 24"><path d="M4 9v6h4l5 5V4L8 9z"/><path id="wv" d="M15.5 8.2v7.6a4.4 4.4 0 0 0 0-7.6zM15.5 3.6v2a6.6 6.6 0 0 1 0 12.8v2a8.6 8.6 0 0 0 0-16.8z"/></svg></button><input class="rg vol aud" id="vo" type="range" min="0" max="100" value="100" aria-label="Volume"><button data-c="list" aria-expanded="false" aria-label="Up next"><svg class="i" viewBox="0 0 24 24"><path d="M3 5h18v2H3zM3 11h18v2H3zM3 17h11v2H3zM17 15l5 3-5 3z"/></svg></button><button id="x" aria-label="Close player"><svg class="i" viewBox="0 0 24 24"><path d="m6.4 5 5.6 5.6L17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4z"/></svg></button></div></div><div id="q2" hidden></div><div id="sp2" hidden></div></aside>
@@ -262,6 +271,7 @@ const R=[
 ["Madda","Yesodei haTorah","Chapter 2, Halachas 1-2","5209092","Defining ahavah and yirah"],
 ["Madda","Deot","Chapter 3, Halacha 1","5209104","Enjoying or avoiding worldly pleasures"],
 ["Madda","Talmud Torah","Chapter 6, Halacha 14","5209115","When tricking a blind man deserves niduy"],
+["Madda","Avodat Kochavim","Chapter 1, Halachas 1-2","yt:5MsfHrTx-jw","The ins and outs of idol worship"],
 ["Madda","Avodat Kochavim","Chapter 11, Halacha 4","5561669","Permitted and forbidden soothsaying"],
 ["Madda","Avodat Kochavim","Chapter 11, Halacha 14","6408553","Uniformity in minhagim"],
 ["Madda","Teshuvah","Chapter 7, Halacha 1","5209137",""],
@@ -281,6 +291,9 @@ const R=[
 ["Zemanim","Shabbat","Chapter 10, Halacha 10","5209215","Calming oneself by doing damage"],
 ["Zemanim","Shabbat","Chapter 23, Halacha 28","5209228","Five chumashim or seven sefarim"],
 ["Zemanim","Shabbat","Chapter 30, Halacha 1","5209235","Honoring Shabbat, meeting the King"],
+["Zemanim","Shabbat","Chapter 30, Halacha 12","yt:KZdqatIQ3qM","Why Shemoneh Esreh is shorter on Shabbos"],
+["Zemanim","Shevitat Asor","Chapter 3, Halacha 3","yt:2peklIxUN20","Tumas keri in our times"],
+["Zemanim","Shevitat Yom Tov","Chapter 1, Halacha 1","yt:fARQNSepA6g","Is Shemini Atzeres part of Sukkos?"],
 ["Zemanim","Chametz uMatzah","Chapter 3, Halacha 3","5209261","Bedikas chametz"],
 ["Zemanim","Chametz uMatzah","Chapter 7, Halacha 1","6012389","Telling or teaching the Exodus story"],
 ["Zemanim","Chametz uMatzah","Charoses","e25b7bdb/e173b2cb","Charoses according to the Rambam"],
@@ -294,40 +307,55 @@ const R=[
 ["Nashim","Ishut","Chapter 6, Halacha 1","5209320","Conditions in halacha"],
 ["Nashim","Ishut","Chapter 10, Halacha 3","5209324","Sheva brachos at the chuppah and at the meal"],
 ["Nashim","Ishut","Chapter 17, Halacha 4","5209331","Kesubah: debt or credit?"],
+["Nashim","Ishut","Chapter 22, Halacha 1","yt:hicOLPm0VP8","Do a husband and wife inherit each other?"],
 ["Nashim","Gerushin","Chapter 1, Halacha 5","5209341","A get that was sent but not delivered"],
 ["Nashim","Gerushin","Chapter 6, Halacha 9","5209346","Sending a shliach to bring a get"],
 ["Nashim","Yibbum vChalitzah","Chapter 1","5209355","Yibbum and chalitzah"],
 ["Nashim","Yibbum vChalitzah","Chapter 4, Halacha 6","5209358","How chalitzah works"],
 ["Nashim","Naarah Besulah","Chapter 1, Halacha 4","5209364","Why \"lo plug\" is not said about the kesubah"],
 ["Nashim","Sotah","Chapter 1, Halacha 2","5209368","Divine intervention"],
+["Kedushah","Issurei Biah","Chapters 3-5","yt:9wmJEpVN6eE","Niddah: relationship status or personal matter?"],
 ["Kedushah","Issurei Biah","Chapter 11, Halacha 16","5209384","What makes a niddah tahor"],
 ["Kedushah","Issurei Biah","Chapter 15, Halacha 15","5209388","Disqualifying a child and disowning one"],
 ["Kedushah","Issurei Biah","Chapter 20, Halacha 13","5209393","How a kohen is believed to be a kohen"],
 ["Kedushah","Maachalot Assurot","Chapter 5, Halacha 1","5209401","Ever min hachai"],
+["Kedushah","Maachalot Assurot","Chapter 8, Halacha 1","yt:InFoULWTGnY","Mitzvos given before Matan Torah"],
 ["Kedushah","Maachalot Assurot","Chapter 11, Halacha 7","5209407","Yayin nesech and a ger toshav"],
+["Kedushah","Shechitah","Chapter 1","yt:YQLbMSWf2bI","Shechitah"],
 ["Kedushah","Shechitah","Chapter 11, Halacha 3","5281234","Health concerns and chazakah"],
 ["Kedushah","Shechitah","Chapter 14, Halacha 1","6090032","Covering the blood after shechitah"],
 ["Haflaah","Shvuot","Chapter 6, Halacha 2","5209436","Could Yehudah have released his own niduy?"],
 ["Haflaah","Shvuot","Chapters 7-8","5209437","Denying real estate and denying reality"],
 ["Haflaah","Nedarim","Chapter 4, Halacha 7","5209447","Rules of vows"],
+["Haflaah","Nedarim","Chapter 9, Halacha 1","yt:YBivaTGsI6s","The conversation of Birkas Kohanim"],
 ["Haflaah","Nedarim","Chapter 13, Halacha 23","5209456","A brachah before Kol Nidrei, and the hadran on Nedarim"],
 ["Haflaah","Nezirut","Chapter 3, Halachas 13-14","5209460","Was Shimshon a real nazir?"],
 ["Haflaah","Arachim Vacharamim","Chapter 3, Halacha 2","5209471",""],
+["Haflaah","Arachim Vacharamim","Chapters 3-5","yt:lRV5wj-wlTc","The \"kodesh\" effect of kilayim"],
 ["Haflaah","Arachim Vacharamim","Chapter 5, Halacha 7","6090001","The altar's demand for offerings"],
 ["Zeraim","Kilayim","Chapter 7, Halacha 17","5209485","Responsibility for the wall between vineyard and field"],
+["Zeraim","Matnot Aniyim","Chapter 7","yt:DTzk9D4l9Lc","Charity: when have you given enough?"],
 ["Zeraim","Matnot Aniyim","Chapter 8, Halacha 11","6089981","The purpose of a shul"],
 ["Zeraim","Terumot","Chapter 4, Halacha 7","5209504","True shlichus, for the Kinus Hashluchim"],
 ["Zeraim","Terumot","Chapter 9, Halachas 1-3","5209509","Life leaves no room for thinking about death"],
+["Zeraim","Maaser","Chapter 1, Halachas 1 and 4","yt:_mzxbjREs2A","Do kohanim count as Leviim for maaser rishon?"],
+["Zeraim","Maaser","Chapter 4, Halachas 1-2","yt:ggOBT7MWqME","The effect of the house on our produce"],
 ["Zeraim","Maaser","Chapter 12, Halacha 1","5209528","May an am ha'aretz lie on Shabbat?"],
+["Zeraim","Maaser Sheini","Chapter 1, Halacha 1","yt:0462ubiXFCg","Maaser ani in place of maaser sheini"],
+["Zeraim","Maaser Sheini","Chapter 9, Halacha 1","yt:jD9uU0lqWvA","Is orlah outside Israel an extension of Eretz Yisrael?"],
+["Zeraim","Maaser Sheini","Chapter 11, Halacha 1","yt:p1-qYWdXVSU","Vidui maaser: boasting or confession?"],
+["Zeraim","Bikkurim","Chapter 1, Halacha 1","yt:U4PpuVmjBFs","The gifts given to the kohen"],
 ["Zeraim","Bikkurim","Chapter 6, Halacha 16","5209549","When challah applies, and the minimum dough"],
 ["Zeraim","Shemitah","Chapter 7, Halacha 1","5356598","Clearing or building on land in shemitah"],
 ["Zeraim","Shemitah","Chapter 9","27cf35cc/43270cc8",""],
 ["Avodah","Beit Habechirah","Chapter 2, Halacha 1","5209573","The exact place of the mizbeach"],
 ["Avodah","Beit Habechirah","Chapter 7, Halacha 1","5209578","Fearing the Temple, honoring the synagogue"],
+["Avodah","Klei Hamikdash","Chapter 6","yt:-d_BaeSvsWM","The maamad at the korbanos: exclusive or inclusive?"],
 ["Avodah","Klei Hamikdash","Chapter 10, Halacha 4","6141126","Clothing and the priestly garments"],
 ["Avodah","Biat Hamikdash","Chapter 5, Halacha 1","5209596","Kiddush of the hands and feet"],
 ["Avodah","Maaseh Hakarbanot","Chapter 2, Halacha 14","5356628","How the nefesh is repaired"],
 ["Avodah","Maaseh Hakarbanot","Chapter 4, Halacha 10","6141138","The kohen's thoughts when bringing a korban"],
+["Avodah","Maaseh Hakarbanot","Chapter 5, Halacha 1","yt:NzFXKlDKa0M","Shechitah by a non-kohen"],
 ["Avodah","Maaseh Hakarbanot","Chapter 10, Halacha 11","5209619","The mitzvah of eating kodshim"],
 ["Avodah","Maaseh Hakarbanot","Chapter 14, Halacha 7","5209623","Making your own altar"],
 ["Avodah","Temidin uMusafin","Chapter 2, Halacha 10","5209631","Not wearing kitchen clothes to the table"],
@@ -338,17 +366,22 @@ const R=[
 ["Avodah","Avodat Yom HaKippurim","Chapter 5, Halacha 1","5209665","When outside becomes inside"],
 ["Avodah","Meilah","Chapter 2, Halacha 2","5209668","The holiness of a parah adumah"],
 ["Korbanot","Korban Pesach","Chapter 5, Halacha 7","5209681","A child with adult qualities"],
+["Korbanot","Korban Pesach","Chapter 8, Halacha 2","yt:CzER86vfRBQ","Matzah and maror with the korban Pesach"],
 ["Korbanot","Chagigah","Chapter 3","5209690","Recreating Har Sinai, and Krias HaTorah"],
 ["Korbanot","Bechorot","Chapter 4, Halacha 1","5209695","Firstborn animals and Jewish identity"],
 ["Korbanot","Shegagot","Chapter 3, Halacha 1","5357594","When a person is believed over witnesses"],
 ["Korbanot","Shegagot","Chapter 14, Halacha 1","5209714",""],
+["Korbanot","Shegagot","Perek not listed","yt:YkCfFOLIBgs","Defining shogeg for korbanos"],
 ["Korbanot","Mechusarei Kapparah","Chapter 1, Halacha 2","5209717","The role of a korban in conversion"],
 ["Korbanot","Temurah","Chapter 4, Halacha 13","5209726","Self-incrimination and the logic of chukim"],
+["Korbanot","Temurah","Chapter 4, Halacha 13","yt:Tc7xv1vZfG4","Logical mitzvos and mitzvos beyond logic"],
 ["Taharah","Tumat Met","Chapter 11, Halacha 5","5209739",""],
 ["Taharah","Tumat Met","Chapter 13, Halachas 6-7","5209741","Is a ship captain's stateroom an ohel?"],
 ["Taharah","Tumat Met","Chapter 21, Halacha 1","5209749","Is an upside-down funnel a vessel or an ohel?"],
+["Taharah","Parah Adumah","Chapter 1","yt:xjG7mjIh2Hk","When to buy a parah adumah"],
 ["Taharah","Parah Adumah","Chapter 6, Halacha 10","5209760",""],
 ["Taharah","Parah Adumah","Chapter 10, Halacha 2","5958105","When and why the water must be guarded"],
+["Taharah","Tumat Tzaraat","Chapter 2, Halacha 9","yt:27SG4IJ0-EQ","Heavenly intervention and halachic disputes"],
 ["Taharah","Tumat Tzaraat","Chapter 9, Halacha 1","5209779","The power of the kohen"],
 ["Taharah","Tumat Tzaraat","Chapter 11, Halacha 1","5209781",""],
 ["Taharah","Tumat Tzaraat","Chapter 16, Halacha 10","5959287","Did Miriam actually speak lashon hara?"],
@@ -362,11 +395,14 @@ const R=[
 ["Taharah","Tumat Ochalin","Chapter 7, Halacha 1","5927448","Hot and cold as opposites in tumah"],
 ["Taharah","Tumat Ochalin","Chapter 16, Halacha 8","5398815","How impurity affects a person's actions"],
 ["Taharah","Keilim","Chapter 3, Halacha 1","6212982","What counts as a stationary vessel"],
+["Taharah","Keilim","Chapter 10, Halacha 15","yt:z3cWS9u9O7E","Trumpets, bells and professional assembly"],
 ["Taharah","Keilim","Chapter 12, Halacha 1","5209851","The origins of glass vessels"],
 ["Taharah","Keilim","Chapter 22, Halacha 20","5398825","A poor person's property and a rich person's"],
 ["Taharah","Keilim","Chapter 25, Halacha 1","5209864","The thoughts of a minor in halacha"],
 ["Taharah","Mikvot","Chapter 4, Halachas 1-2","5209872","A new approach to mayim she'uvim"],
+["Taharah","Mikvot","Chapter 6, Halacha 4","yt:7k3TelEmzGY","Holey vessels"],
 ["Nezikim","Nizkei Mammon","Chapter 4, Halacha 4","5407204","A guardian's liability and an owner's"],
+["Nezikim","Nizkei Mammon","Chapter 8, Halacha 13","yt:QwrAVsiLO2c","When witnesses who cannot testify are believed"],
 ["Nezikim","Nizkei Mammon","Chapter 12, Halacha 16","5209893","Pits, animals and people"],
 ["Nezikim","Genevah","Chapter 1, Halachas 1-2","5927378","Is this called stealing?"],
 ["Nezikim","Gezelah vaAvedah","Chapter 1, Halacha 9","5433115","Coveting other people's property"],
@@ -384,20 +420,24 @@ const R=[
 ["Kinyan","Mechirah","Chapter 26, Halacha 7","5209975","When customs get around halacha"],
 ["Kinyan","Mechirah","Chapter 29, Halacha 18","5209978","Laws of one who is dead drunk"],
 ["Kinyan","Zechiyah uMattanah","Chapter 4, Halacha 1","5209984","How rejecting a gift works"],
+["Kinyan","Zechiyah uMattanah","Chapter 8, Halachas 1-2","yt:caluc9YuLwI","A healthy transaction"],
 ["Kinyan","Shechenim","Chapter 6, Halacha 12","5209999","Zoning rules for a cheder"],
 ["Kinyan","Shechenim","Chapter 11, Halacha 4","5210004","Three ways to understand hezek re'iyah"],
 ["Kinyan","Shechenim","Chapter 14, Halacha 5","5210007","Neighbors and buyers"],
 ["Kinyan","Sheluchin veShuttafin","Chapter 2, Halacha 2","5922080","Can a minor authorize a shliach?"],
 ["Kinyan","Avadim","Chapter 3, Halacha 3","5474706","The status of Canaanite slaves of mixed descent"],
 ["Kinyan","Avadim","Chapter 4, Halacha 1","6303624","The marital status of an amah ha'ivriah"],
+["Kinyan","Avadim","Chapter 4, Halachas 1, 7, 11, 13 and 15","yt:AzVY1ezT40c","The unique marriage of an amah ivriah"],
 ["Mishpatim","Sechirut","Chapter 2, Halacha 3","5210032","When negligence is damage"],
 ["Mishpatim","Sechirut","Chapter 6, Halacha 11","5210036","When a tenant may be evicted"],
+["Mishpatim","Sechirut","Chapter 13, Halachas 6-7","yt:ARgHGy5Gh5s","The source for an HR department in halacha"],
 ["Mishpatim","Sheelah uFikkadon","Chapter 4, Halachas 4-5","5210048","Receiving cash to guard before Shabbos"],
 ["Mishpatim","Malveh veLoveh","Chapter 1, Halacha 1","5210054","Why there is no brachah on tzedakah"],
 ["Mishpatim","Malveh veLoveh","Chapter 5, Halachas 1-2","5210058","Lending with ribbis: when forbidden, when required"],
 ["Mishpatim","Malveh veLoveh","Chapter 14, Halacha 4","5532140","Confession and witness testimony"],
 ["Mishpatim","Malveh veLoveh","Chapter 18, Halacha 7","6320141","Consecrating property that has a lien"],
 ["Mishpatim","Malveh veLoveh","Chapter 24, Halacha 6","5210077","Tracing and outlining: when is it writing?"],
+["Mishpatim","Malveh veLoveh","Chapter 27, Halacha 1","yt:kbooq-IgDy8","The power of the government"],
 ["Mishpatim","Toen veNitan","Chapter 9, Halacha 13","5532199","Do litigants become business partners?"],
 ["Mishpatim","Toen veNitan","Chapter 10, Halacha 1","6327701","Proving ownership without witnesses"],
 ["Mishpatim","Nehalot","Chapter 2, Halachas 1-2","5210100","How Yaakov could buy the birthright"],
@@ -413,9 +453,11 @@ const R=[
 ["Shoftim","Edut","Chapter 18, Halachas 1-3","5536213","How witnesses avoid contradiction"],
 ["Shoftim","Edut","Chapter 20, Halacha 8","6365000","Punishments of eidim zomemim"],
 ["Shoftim","Mamrim","Chapter 6, Halacha 7","5210168","How far honoring parents goes"],
+["Shoftim","Mamrim","Chapter 7","yt:-ScecueikcI","The story of the rebellious son"],
 ["Shoftim","Avel","Chapter 9, Halacha 9","5210179","The uniqueness of the Torah and the Jewish soul"],
 ["Shoftim","Avel","Chapter 14, Halacha 1","5210184","Accompanying a guest and traveler"],
-["Shoftim","Melachim","Chapter 5, Halacha 7","5210190","How the Rambam could live in Egypt"]
+["Shoftim","Melachim","Chapter 5, Halacha 7","5210190","How the Rambam could live in Egypt"],
+["Shoftim","Melachim","Chapter 7, Halachas 1-3","yt:CaudjflAViM","The Torah perspective on war"]
 ];
 // Maamarim: year, calendar order, title, source, parts (number=recording)
 const M=[
@@ -539,6 +581,7 @@ const LS=[
 [17,"Behar",2,"91f6a261-9aab-404a-ba12-1b6afd9cca30","7208033 1353/uNwX13530581"],
 [18,"Naso",2,"4148a17f-5028-4576-8e5d-79b3a47cd6b1","7208054 1353/JDNI13530643"],
 [18,"Masei",2,"1715c0a4-60cd-4e48-a639-aed2d6009d03","7208092 1353/eCJe13530638"],
+[19,"Devarim",2,"yt:za1VWqNC-zw"],
 [19,"Shoftim",2,"e5f478df-e405-45e8-93f3-4ede266e1813","7208117 1353/MCwG13530748"],
 [19,"Sukkos",3,"34859f7f-f899-43dc-b5fd-112ffc3547da","7208141 1354/hmLM13549569"],
 [20,"Miketz",2,"6da74035-6a4f-48d5-b7fa-7cabde015de5","7208177 1353/enOq13530811"],
@@ -549,6 +592,7 @@ const LS=[
 [22,"Emor",2,"b8f8c881-8d99-423d-b4f3-b30ed83f9136","7208233 1353/ubiC13530893"],
 [23,"Balak",1,"9c9ea9c9-9d5c-4fbe-9ccd-214382068e1d","7208259 1353/YJwx13530905"],
 [23,"Matos",0,"642d832d-e502-4079-8827-7c244673caa9","7208265 1353/PkyK13530919"],
+[24,"Re'eh",1,"yt:fmHYoT_JQQw"],
 [24,"Vayeilech",2,"deee7783-e47c-495d-8947-5b4944f2c0af","7208295 1353/SqUP13530950"],
 [25,"Lech Lecha",2,"300a688f-1538-4044-91f3-1cbe9b9be385","7208310 1353/sJQf13530960"],
 [25,"Toldos",3,"72a29cd3-8ddc-49a9-8863-29004d8998bc","7208320 1354/oODQ13549651"],
@@ -560,6 +604,182 @@ const LS=[
 [33,"12-13 Tammuz",1,"a32a07e2-d8b7-4644-a5f3-4eadb8e2162b","6485498 1353/pApv13534159"],
 [34,"Savo",1,"7149dccb-e3ff-4c71-9cf5-5b864e8bf584","6485528 1353/KQms13534191"]
 ];
+// Videos on YouTube. VID: class number on this site, then the video of that class.
+const VID={
+"6141182":"pn6BDsRMaBk",
+"6141138":"ViH6SQEcJ9s",
+"6141126":"paoiT5xL5cA",
+"27cf35cc/43270cc8":"fPQ7fN0tpuk",
+"6089981":"FpGtCw_CHHE",
+"6090001":"ipYIGVjoiOE",
+"6090032":"5lyMiZm2n5s",
+"5209384":"kAeV-c0-WmU",
+"5209358":"H-IFcHjlz6k",
+"6012476":"wup3d5TAw80",
+"6012389":"PcFFFrxfUPU",
+"5209167":"wHgizUYSLUI",
+"6008394":"19joObZhVB4",
+"5210149":"supEpZDRhsY",
+"5919772":"EolxMXAK9YY",
+"5210102":"LJiZfe1Olr0",
+"5210058":"sDhF4l7mnLI",
+"5210036":"oMg4Dt2CAI0",
+"5922080":"tPPBZZe8WBs",
+"5209967":"L0ARJCeu12I",
+"5209943":"rYoZx_9nAu0",
+"5927358":"8rB-k9fK6pY",
+"5927378":"2OKreozhvNw",
+"5209851":"RpmMV5ZIIhc",
+"5927448":"QbFt-ixZt5Q",
+"5958079":"_83xp38XPm8",
+"5959287":"4I_yEf7LTCc",
+"5958105":"3FT-PyIBxag",
+"5209741":"MI-S6t085SU",
+"5209717":"1BWh5LDrYJU",
+"5209695":"4wZ7vxnqTiI",
+"5209668":"Bj8Hf-BbkFs",
+"5209647":"zi3VH4UNgYg",
+"5209623":"4YH5cSiGk0c",
+"5209578":"9e9mNqombIM",
+"5209485":"Nb58mUBzKAk",
+"5209460":"bOBbOg_P13U",
+"5209393":"VI6O3u3FoWg",
+"5209368":"CtAy17zpipI",
+"5209346":"FanWqGh5lZA",
+"5209324":"aweBy8KUS60",
+"5209299":"LNPQQivS_1M",
+"5209275":"U5SHoaO-HOI",
+"5209228":"mRacEaN5zVw",
+"5209206":"hV-8iwf4WfQ",
+"5573343":"xrX2itpnNBg",
+"5209152":"8Jlg94COl_E",
+"5561669":"kDjAKfCgypg",
+"5209104":"FaTMrUKASuc",
+"5532140":"c4gYkx3rCzo",
+"5209999":"gDyQ1gj3gRk",
+"5209975":"H_8S_Tsn9u8",
+"5209955":"2YCQAU_7q4U",
+"5209930":"V3FnZ_aLxno",
+"5433115":"pdsU10vym14",
+"5407204":"PKmfyfGdgvQ",
+"5398825":"EHEsXFYjWnM",
+"5398815":"VPeJu_MixiE",
+"5209817":"Ek3YbCXEsf8",
+"5209795":"W_DNJoysAIs",
+"5209749":"lFxYAf7xfYc",
+"5209726":"NwIEuAlHcXk",
+"5357594":"aXwjpQHGLN0",
+"5209681":"plVJ49z6ox8",
+"5356628":"_9bf3BN0PXo",
+"5356598":"k8I_1Odh5Dw",
+"5209447":"T2Y1im63-vU",
+"5281234":"VTzxZ30xDJg",
+"5209401":"9NtU8XO90cM",
+"5209355":"A1DGD2LkiQ0",
+"5209331":"1kGz6rEhJ7g",
+"5209307":"g0VC3QOcSAY",
+"5209285":"OFWolW3Gx5U",
+"5209261":"wPQOQMPxqBw",
+"5209235":"pBl-h7XaNkk",
+"5209215":"YSpfLWYYWAs",
+"5209186":"0dEK3mlofm8",
+"5209161":"YUzcNANMnkM",
+"5209137":"GZqDKEOe0iM",
+"5209115":"KHAkCtzgtF4",
+"5209092":"7gTr4LmvFR4",
+"5210190":"8OGtk6d1aV8",
+"5210168":"s15fhl4atfk",
+"5210143":"qeLdn5Lvf64",
+"5210121":"lMf3ZZt1_Ys",
+"5210100":"8a3HiYj1I2w",
+"5210077":"niUWbUVOnhU",
+"5210054":"BKZkaqeBNFU",
+"5210032":"PPJlMD896Sc",
+"5210007":"XjPZ4IwTbLI",
+"5209984":"4iIkmCQ5jJ0",
+"5209963":"ym-hpbwwyeo",
+"5209941":"nF_7RbKe3Ik",
+"5209917":"4AAP52uJYwY",
+"5209893":"d8htLOij89M",
+"5209872":"Wpf8LjBo7G4",
+"5209826":"dUwjL16U3QM",
+"5209804":"tpjfsVV8WOw",
+"5209781":"7BPXhupx9mI",
+"5209760":"Z-8rBVERO2E",
+"5209739":"EA4AS7sg3Qk",
+"5209714":"ETVb1WJksBk",
+"5209690":"pR7uR8SJqMY",
+"5209665":"vRLA4wuYxgk",
+"5209643":"j_eS7Q3e5qs",
+"5209619":"9wnmdtYpTYA",
+"5209596":"YsDx4taT7h8",
+"5209573":"e5kqP6j-jCo",
+"5209549":"_glaZ1kLaPo",
+"5209528":"WPhk26ZalEY",
+"5209504":"3ZWWBNRzlqM",
+"5209456":"IlFwH34gcjc",
+"5209436":"mc8JRdVYfds",
+"5209407":"ic8zffMkj70",
+"5209388":"jOX4vrDc714",
+"5209364":"mDr61vHSW4M",
+"5209341":"6VrKv4x5SjE",
+"5209320":"MqOnff0IKbU",
+"5209271":"vg368FY9LbQ",
+"5209631":"WwVyQky7Y-A",
+"6449466":"SK23QHatfck",
+"6443618":"anDbVCiop6g",
+"6433014":"GWlUjebQBCI",
+"6425206":"xl0IyZJVbn8",
+"5209150":"XmnrkClCfA8",
+"6408553":"G-WKwwZf57s",
+"6391677":"KQYw-imPWd8",
+"5210184":"T4i6FTMB1g0",
+"6365000":"Qi9T8vGhzIo",
+"5210136":"SxnCe52VlIo",
+"6344103":"mJPGBrhauqU",
+"6327701":"zwjCGa01Zf0",
+"6320141":"axCgdFExFlY",
+"6303624":"_CC7GLf-AkY",
+"5210048":"HbP8AO3ZnHM",
+"5210004":"fNu_-uSdu-g",
+"5209978":"YyZqiCShD6s",
+"6280624":"5pzFGbYBZ2s",
+"6273109":"CzUDfUgx9cY",
+"5209911":"c1fZfu5kw6s",
+"5209864":"kgHeO1np9pQ",
+"6212982":"Zfu--61IyYI",
+"5209821":"Z5xRcWUKbEY",
+"6190663":"VT3hcbPIWAA",
+"5209779":"4KBIVswiAu4",
+"5209471":"rctIZ07FKQs",
+"72a29cd3-8ddc-49a9-8863-29004d8998bc":"Y1ILjgL5HqM",
+"7149dccb-e3ff-4c71-9cf5-5b864e8bf584":"EnopjVbqyqY",
+"a32a07e2-d8b7-4644-a5f3-4eadb8e2162b":"W1bKKqciQ40",
+"7842bf10-5d48-4047-b494-f3d1f9cab772":"nKPxPcANAQ0",
+"300a688f-1538-4044-91f3-1cbe9b9be385":"Xe2IxLYijrU",
+"717c784c-801d-4efb-8e43-f9fb7fdb3ce9":"FPhLUrL3qPc",
+"755c82d3-eb8a-4ee4-a1f1-5c316e0d5ecc":"rtqtv8C5P_U",
+"e1efc207-ec95-4ca3-b2ee-f133cfeb52be":"x6kDCFlqlpw",
+"a5df41e7-b0c8-441f-af4f-3854ed2afe15":"FZpuVTr8_Fo",
+"6da74035-6a4f-48d5-b7fa-7cabde015de5":"dK3x3Drn_1U",
+"deee7783-e47c-495d-8947-5b4944f2c0af":"L-3Xpbcm4MQ",
+"642d832d-e502-4079-8827-7c244673caa9":"YFXZWyrUlr4",
+"b8f8c881-8d99-423d-b4f3-b30ed83f9136":"AHskCAsuZaw",
+"91f6a261-9aab-404a-ba12-1b6afd9cca30":"ZFFOXIzdloY",
+"ff1a2c84-2636-40bd-9453-26d81bf4e77b":"mtl2ftw2Wmg",
+"e5f478df-e405-45e8-93f3-4ede266e1813":"66nD6sM7GE4",
+"4148a17f-5028-4576-8e5d-79b3a47cd6b1":"JGeSOR9HuVU",
+"1715c0a4-60cd-4e48-a639-aed2d6009d03":"qwARCxeECOY",
+"dd7b3c3e-4923-4048-a2ff-006ad9c76082":"WxnSZEzSpw8",
+"e20b9b37-7d55-44d5-8620-4b1bc6981cfa":"-aK_GEF0Jcg",
+"ceb9792c-bf8a-4fee-a350-9cc3e2debc91":"a9Gvo3ngeuk",
+"e5068de8-bc55-4db4-a4cb-29fb2c5c4cff":"0sLh-pYQpUM",
+"c2cf6abf-9e14-4eee-9628-5739e1514301":"jsLcSd8ooos",
+"f260e196-a75b-44a3-a944-c585fe19b96f":"7d4Q9Jh9yoA",
+"73a4852a-2ef2-4c9e-984e-3edf5e152320":"R6R5UXM7kbo",
+"34859f7f-f899-43dc-b5fd-112ffc3547da":"eTWWu93ymXE"
+};
+// A class that is only on video has yt: and the video's id in place of its number in the lists above.
 // Recordings of new Rambam classes straight from Chabad.org's podcast, until their own page is known
 const LINKS={
 
@@ -757,8 +977,11 @@ const SART={'Lech Lecha':'moon',Toldos:'water',Miketz:'wheat',Bo:'tefillin',Teru
 // Each sicha's picture: a simple one for its general subject. By chelek, name and number. A new sicha gets a picture by its parsha until it is listed here
 const SIC={'10 Lech Lecha 1':'skyfield','14 Eikev 2':'book','15 Lech Lecha 2':'tablets','15 Chanukah 2':'candles3',"15 Asarah B'Teves 0":'sun','16 Terumah 3':'crown','17 Tazria 1':'heavens','17 Behar 2':'tree','18 Naso 2':'daf','18 Masei 2':'vines','19 Shoftim 2':'path','19 Sukkos 3':'people','20 Miketz 2':'candles3','21 Bo 2':'moon','21 Terumah 2':'mikdash','21 Parshas Zachor 0':'bulb','22 Emor 1':'wheat','22 Emor 2':'lulav','23 Balak 1':'tent','23 Matos 0':'degalim','24 Vayeilech 2':'torah','25 Lech Lecha 2':'stars','25 Toldos 3':'altar','26 Bo 2':'sheep','27 Pesach 0':'goblet','28 Chukas 1':'water','29 Shoftim 2':'books','32 Nissan 0':'lamp','33 12-13 Tammuz 1':'freed','34 Savo 1':'olive'};
 const sRec=x=>({k:x[3],kind:'s',tag:'Sicha',h:x[1]+(x[2]?', Sicha '+x[2]:''),s:'Likkutei Sichos, chelek '+x[0],full:'Likkutei Sichos, chelek '+x[0]+', '+x[1]+(x[2]?', sicha '+x[2]:''),th:{title:x[1],sub:'Chelek '+x[0],topic:SART[x[1]]?'':x[1],sect:'s '+x[1],pal:hash(x[1]+x[0]),art:SIC[x[0]+' '+x[1]+' '+x[2]]},parts:[['1',x[3]]]});
+const isV=k=>/^yt:/.test(k),vidOf=o=>isV(o.k)?o.k.slice(3):VID[o.k]||'';
 const byP=x=>{const i=PAR.indexOf(x[1]);return i<0?99:i},SB=[['Bereishis',0,12],['Shemos',12,23],['Vayikra',23,33],['Bamidbar',33,43],['Devarim',43,53],['Yomim Tovim and special days',99,100]];
-const rc=(o,lead)=>{reg[++rid]=o;return `<button class="c rv${lead?' ld':''}" data-r="${rid}">${thumb(o.th,1)}<span class="tx"><span class="mt"><i class="${o.kind||''}">${e(o.tag)}</i>${o.meta?`<span>${o.meta}</span>`:''}</span><strong><span>${e(o.h)}</span></strong>${o.s?`<small>${e(o.s)}</small>`:''}</span></button>`};
+// A class that has a recording and a video gets a choice under it
+const rc=(o,lead)=>{const x=rc1(o,lead),n=rid;return isV(o.k)&&!lead?`<div class="cv">${x}<div class="av"><button data-w="${n}" aria-label="Watch ${e(o.h)}">Video</button></div></div>`:VID[o.k]?`<div class="cv">${x}<div class="av"><button data-r="${n}" aria-label="Listen to ${e(o.h)}">Audio</button><button data-w="${n}" aria-label="Watch ${e(o.h)}">Video</button></div></div>`:x};
+const rc1=(o,lead)=>{reg[++rid]=o;return `<button class="c rv${lead?' ld':''}" data-r="${rid}">${thumb(o.th,1)}<span class="tx"><span class="mt"><i class="${o.kind||''}">${e(o.tag)}</i>${o.meta?`<span>${o.meta}</span>`:''}</span><strong><span>${e(o.h)}</span></strong>${o.s?`<small>${e(o.s)}</small>`:''}</span></button>`};
 const sec=(t,l,b,c='g')=>`<section class="sec"><header><h2>${t}</h2>${l}</header><div class="${c}">${b}</div></section>`;
 const ram=a=>[...new Set(a.map(r=>r[1]))].map(h=>sec(e(h),'',a.filter(r=>r[1]==h).map(r=>rc(rRec(r))).join(''))).join('');
 const tile=(h,a,n,p)=>`<a class="t rv" href="#${h}">${icon(a)}<b>${n}</b><span>${p}</span></a>`;
@@ -814,9 +1037,9 @@ function band(){
  S.push(['one','Rambam: 1 perek','Rambam, one perek a day',a.title,a.cards.slice(0,n),say(a),a.link,'All in this sefer'],['three','Rambam: 3 perakim','Rambam, three perakim a day',b.title,b.cards.slice(0,n),say(b),b.link,'All in this sefer']);
  const nx=P&&!P.cards.length?near.slice(3):near;if(nx.length)S.push(['soon','On the calendar','On the calendar','Coming up',nx.slice(0,n),'Maamarim for the dates ahead.','maamarim','All maamarim']);
  const n0=new Date();let hd='';try{hd=new Intl.DateTimeFormat('en-US-u-ca-hebrew',{day:'numeric',month:'long',year:'numeric'}).format(n0)}catch{}
- const li=([o,w])=>{reg[++rid]=o;return `<li><button data-r="${rid}"><b>${e(o.h)}</b><i>${e(w)}</i><small>${e(o.kind=='m'?[o.s,o.meta].join(', '):o.s?o.tag+', '+o.s:o.tag)}</small></button></li>`};
+ const li=([o,w])=>{reg[++rid]=o;return `<li><button data-r="${rid}"><b>${e(o.h)}</b><i>${e(w)}</i><small>${e(o.kind=='m'?[o.s,o.meta].join(', '):o.s?o.tag+', '+o.s:o.tag)}${isV(o.k)?', video':''}</small></button></li>`};
  $('band').innerHTML=`<div class="w intro"><h1>Classes by Rabbi Moshe Perlstein</h1><p><span class="dt">${n0.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}${hd?', '+hd:''}</span>Dean of the Lubavitch Mesivta of Chicago and author of the sefarim Beis HaMelech on the Rambam.</p><a class="bk1" href="#seforim" aria-label="Beis HaMelech, open Seforim"><img src="${SEFER_PHOTO}" width="568" height="860" alt="The sefer Beis HaMelech on Sefer HaMadda"></a></div>
- <div class="scr" id="scr" role="region" aria-label="Today's learning" tabindex="0">${loop3(S.map(g=>`<section class="sl" data-s="${g[0]}"><div><span class="kk">${g[2]}</span><h2>${e(g[3])}</h2><p class="ds">${g[5]}</p><div class="go"><button class="pill" data-r="${rid+1}">${g[4][0]?.[1]=='Today'?'Listen to today\u2019s class':'Start listening'}</button><a href="#${g[6]}">${g[7]}</a>${g[8]||''}</div></div><ul>${g[4].map(li).join('')}</ul></section>`).join(''))}</div>
+ <div class="scr" id="scr" role="region" aria-label="Today's learning" tabindex="0">${loop3(S.map(g=>`<section class="sl" data-s="${g[0]}"><div><span class="kk">${g[2]}</span><h2>${e(g[3])}</h2><p class="ds">${g[5]}</p><div class="go"><button class="pill" data-r="${rid+1}">${g[4][0]?.[1]=='Today'?(isV(g[4][0][0].k)?'Watch':'Listen to')+' today\u2019s class':isV(g[4][0]?.[0]?.k||'')?'Watch the class':'Start listening'}</button><a href="#${g[6]}">${g[7]}</a>${g[8]||''}</div></div><ul>${g[4].map(li).join('')}</ul></section>`).join(''))}</div>
  <div class="w ctrl"><div class="jmp" role="group" aria-label="Today's learning">${S.map((g,i)=>`<button data-j="${g[0]}" aria-pressed="${!i}">${g[1]}</button>`).join('')}</div><div class="ar"><button data-m="-1" aria-label="Previous">&larr;</button><button data-m="1" aria-label="Next">&rarr;</button></div></div>`;
  const s=$('scr');at0=0;s.addEventListener('scroll',()=>{at0=near1()%nS();lit();clearTimeout(idle);if(!held)idle=setTimeout(centre,140)},{passive:true});
  s.addEventListener('touchstart',()=>{held=1;clearTimeout(idle)},{passive:true});for(const k of['touchend','touchcancel'])s.addEventListener(k,v=>{if(!v.touches.length){held=0;clearTimeout(idle);idle=setTimeout(centre,220)}},{passive:true});place();
@@ -904,14 +1127,21 @@ const toggle=()=>{if(cur&&!em())au.paused?run():au.pause()};
 const seek=d=>{if(au.duration)au.currentTime=Math.min(au.duration-1,Math.max(0,au.currentTime+d))};
 const where=()=>list.findIndex(o=>o.k==cur?.k);
 const step=d=>{if(d<0&&!em()&&au.currentTime>4){au.currentTime=0;return}if(cur.parts[at+d])return go(cur,at+d);const o=list[where()+d];if(o)go(o,d<0?o.parts.length-1:0)};
+// Videos play in a window over the page, from YouTube's own player
+const vd=$('vd');
+function watch(o){const id=vidOf(o),off=location.protocol=='file:'||/claude/i.test(location.hostname+document.referrer);au.pause();$('vh').textContent=o.h;$('vs').textContent=[o.tag,o.s].filter(Boolean).join(', ');$('vy').href='https://www.youtube.com/watch?v='+id;
+ if(off)$('vb').innerHTML='<p>Videos play right here on the real website. In this preview, use the link below.</p>';else{const f=document.createElement('iframe');f.title=o.full;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';$('vb').replaceChildren(f)}
+ if(!vd.open)vd.showModal()}
+vd.addEventListener('close',()=>$('vb').replaceChildren());vd.addEventListener('click',v=>{if(v.target==vd||v.target.closest('#vx'))vd.close()});
 function go(o,i,from){
- if(from)list=from;keep();cur=o;at=i;const id=curId(),c=isC(id),many=o.parts.length>1;
+ if(isV(o.k)){watch(o);return}
+ if(from)list=from.filter(x=>!isV(x.k));keep();cur=o;at=i;const id=curId(),c=isC(id),many=o.parts.length>1;
  $('now').textContent=o.h;$('sub').textContent=[many?'Part '+o.parts[i][0]+' of '+o.parts.length:'',o.tag,o.s].filter(Boolean).join(', ');$('dt').innerHTML=thumb(o.th);
  const pl=isL(id);$('cr').hidden=!c&&!LINKS[id]&&!pl;if(!$('cr').hidden){$('cr').href=pl?PLS:c?'https://www.chabad.org/'+id:CHI;$('cr').textContent='Courtesy of '+(pl?'Project Likkutei Sichos':'Chabad.org')}$('no').hidden=true;dk.hidden=false;openS(false);dk.classList.toggle('em',c);dk.classList.remove('er');if(c)dk.classList.remove('full');au.pause();
  if(c){au.removeAttribute('src');home='https://www.chabad.org/multimedia/audio_cdo/aid/'+id;const f=document.createElement('iframe');f.title=o.full;f.allow='autoplay; encrypted-media';f.src='https://embed.chabad.org/multimedia/mediaplayer/embedded/embed.asp?aid='+id+'&autostart=True&height=90&width=100%25&initialHeight=auto&HideVideoInfo=True';const ic=c=>dk.querySelector('.tr [data-c='+c+']').innerHTML;$('pl').innerHTML='<div class="cb"><button data-c="prev" aria-label="Previous class">'+ic('prev')+'</button><div class="cw"></div><button data-c="next" aria-label="Next class">'+ic('next')+'</button></div>';$('pl').querySelector('.cw').append(f);$('pl').querySelector('[data-c=prev]').disabled=where()<1;$('pl').querySelector('[data-c=next]').disabled=!list[where()+1]}
  else{$('pl').replaceChildren();home=pl?'https://player.captivate.fm/episode/'+id:LINKS[id]?CHI:MEL[id]||'https://share.transistor.fm/s/'+id.split('/')[0];resume=pos[id]||0;dk.classList.add('wait');const sp=au.playbackRate;au.src=pl?'https://episodes.captivate.fm/episode/'+id+'.mp3':LINKS[id]||MEL[id]||'https://media.transistor.fm/'+id+'.mp3';au.defaultPlaybackRate=au.playbackRate=sp;run()}
  if('mediaSession' in navigator&&!c){navigator.mediaSession.metadata=new MediaMetadata({title:o.h+(many?', part '+o.parts[i][0]:''),artist:'Rabbi Moshe Perlstein',album:'Beis HaMelech'})}
- const w=where();dk.querySelector('[data-c=prev]').disabled=false;dk.querySelector('[data-c=next]').disabled=!o.parts[i+1]&&!list[w+1];if(!$('q2').hidden)queue();paintP();state();follow(o,!!from);
+ const w=where();dk.querySelector('[data-c=prev]').disabled=false;dk.querySelector('[data-c=next]').disabled=!o.parts[i+1]&&!list[w+1];if(!$('q2').hidden)queue();paintP();state();follow(o,!!from);$('wv2').hidden=!vidOf(o);
 }
 const fail=()=>{if(dk.hidden)return;dk.classList.remove('wait','full');dk.classList.add('er');$('pl').replaceChildren();$('no').innerHTML=(/claude/i.test(location.hostname+document.referrer)?'Recordings can\'t play inside the Claude preview. They play when you open the website file itself. ':'This recording did not load. Check your connection and try again. ')+'<a href="'+e(home)+'">Open it at its source</a>';$('no').hidden=false;state()};
 function queue(){
@@ -1072,7 +1302,7 @@ function follow(o,fresh){const x=textOf(o);dk.querySelector('[data-c=text]').hid
 rd.addEventListener('click',v=>{const b=v.target.closest('button');if(!b)return;const d=b.dataset;if(b.id=='rdx'){openT(false);dk.querySelector('[data-c=text]').focus()}else if(d.l){store('lang',d.l);draw()}else if(d.z){store('fs',Math.min(1.6,Math.max(.8,Math.round((FS()+d.z*.1)*10)/10)));$('rdb').style.setProperty('--fs',FS())}else if(d.k){store('mview',d.k);draw()}else if(d.w){vw=+d.w;draw()}else if(d.g){const o=textOf(cur),g=+d.g;cx=g>=o.a&&g<=o.b?o:{...o,a:g,b:g,f:0,l:0};draw()}});
 new ResizeObserver(()=>document.documentElement.style.setProperty('--dh',(dk.hidden?0:dk.offsetHeight)+'px')).observe(dk);
 const SP=[.75,1,1.25,1.5,1.75,2];
-dk.addEventListener('click',v=>{const b=v.target.closest('button'),c=b?.dataset.c;
+dk.addEventListener('click',v=>{const b=v.target.closest('button'),c=b?.dataset.c;if(b?.id=='wv2'){const o=cur;if(em())shut();return watch(o)}
  if(!b){if(v.target.closest('.np')&&matchMedia('(max-width:860px)').matches&&!em()&&!dk.classList.contains('er'))dk.classList.add('full');return}
  if(b.id=='x')shut();else if(b.id=='dn'){dk.classList.remove('full');openQ(false)}else if(b.dataset.i)go(cur,+b.dataset.i);else if(b.dataset.n)go(list[+b.dataset.n],0);
  else if(c=='play')toggle();else if(c=='back')seek(-15);else if(c=='fwd')seek(30);else if(c=='prev')step(-1);else if(c=='next')step(1);else if(c=='mute')au.muted=!au.muted;else if(c=='list')openQ($('q2').hidden);
@@ -1082,7 +1312,7 @@ addEventListener('keydown',v=>{if(v.key=='Escape'){if(!$('sp2').hidden)openS(fal
 if('mediaSession' in navigator)for(const [k,f] of[['play',run],['pause',()=>au.pause()],['seekbackward',()=>seek(-15)],['seekforward',()=>seek(30)],['previoustrack',()=>cur&&step(-1)],['nexttrack',()=>cur&&step(1)],['seekto',d=>{au.currentTime=d.seekTime}]])try{navigator.mediaSession.setActionHandler(k,f)}catch{}
 // Press a class to play it, press it again to pause. The classes around it become the "up next" list
 const press=(b,box)=>{const o=reg[b.dataset.r];if(cur?.k==o.k&&!em()&&!dk.classList.contains('er'))return toggle();const seen=new Set(),l=[...box.querySelectorAll('[data-r]')].map(x=>reg[x.dataset.r]).filter(x=>!seen.has(x.k)&&seen.add(x.k));go(o,0,l)};
-$('view').addEventListener('click',v=>{const b=v.target.closest('[data-r]');if(b)press(b,$('view'))});
+$('view').addEventListener('click',v=>{const w=v.target.closest('[data-w]');if(w){if(cur&&em())shut();return watch(reg[w.dataset.w])}const b=v.target.closest('[data-r]');if(b)press(b,$('view'))});
 addEventListener('securitypolicyviolation',v=>{if(/frame|child|default|media/.test(v.effectiveDirective))fail()});
 // Ask the Rav
 const F=['nm','sj','qu'];try{F.forEach(k=>$(k).value=sessionStorage.getItem('ask-'+k)||'')}catch{}

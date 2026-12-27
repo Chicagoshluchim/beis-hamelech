@@ -27,6 +27,8 @@ If a source cannot be reached, the site stays as it is and GitHub sends an email
 
 - **Fix a name or a year:** edit the line in `site/index.html`. The updater leaves it that way.
 - **Leave a recording off the site:** delete its line and add its number to `updater/skip.txt`.
+- **Add a video to a class:** in `site/index.html`, add a line to the `VID` list with the class's number and the YouTube video's id. The updater does not look for videos.
+- **Add a class that is only on video:** add it to its list like any other class, with `yt:` and the YouTube video's id as its number.
 - **Add a sefer (PDF):** put the PDF in the `site` folder and add a line to the `SEFORIM` list in `site/index.html`.
 - **Teach it a new spelling:** add it in `updater/names.mjs`.
 
