@@ -469,6 +469,10 @@ body:has(.o-cream) .say{box-shadow:0 -1px 0 #E0D2B6;clip-path:none}
 @media(min-width:981px){.abt .abp{margin-bottom:54px}}
 .abk{float:right;margin:4px 4px 18px clamp(24px,3vw,44px)}.abt .abk img{width:158px;border-radius:0;filter:drop-shadow(-6px 12px 12px #2F1C1240);transition:transform .8s var(--e)}.abk:hover img{transform:translateY(-5px)}
 @media(max-width:640px){.abt .abp{float:none;width:100%;margin:0 0 28px}.abk{margin:6px 0 12px 20px}.abt .abk img{width:122px}}
+/* The words at the bottom of each page */
+.wd{border-top:1px solid var(--line);padding-top:clamp(26px,3vw,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px clamp(24px,5vw,72px)}.wd p,.wd ul{margin:0 0 12px;max-width:68ch;color:var(--soft)}.wd li{padding:3px 0}
+.home>.sec.wd:nth-child(n):not(.askb){border-top:1px solid #2F1C12;padding-top:18px}.home>.wd h2{font-size:clamp(25px,2.7vw,36px)}
+@media(max-width:860px){.wd{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script>{
 // Questions from Ask the Rav go to this address.
@@ -1019,6 +1023,39 @@ const chs=[...new Set(LS.map(x=>x[0]))].sort((a,b)=>a-b),cid=n=>'sichos-'+n,sCH=
 const HL=n=>{const o='אבגדהוזחט',t='יכל';return n==15?'טו':n==16?'טז':(n>9?t[Math.floor(n/10)-1]:'')+(n%10?o[n%10-1]:'')};
 const decs=(l,f)=>[...new Set(l.map(x=>x.slice(0,3)))].map(k=>`<div class="dec"><h2>${k}0s</h2>${chips(l.filter(x=>x.startsWith(k)).map(y=>[f(y),y]),'','big')}</div>`).join('');
 const ALL=[...SEF,['Introduction','הקדמה']],id=n=>'rambam-'+n.toLowerCase(),yid=y=>'year-'+y.toLowerCase();
+/* ---------- An address for every page ----------
+   In this file a page is #rambam-madda. On the website, updater/pages.mjs turns each one into a real page, /rambam/madda/,
+   because Google counts everything after a # as one page and most AI assistants cannot run the script. Old # links still work.
+   Links here are always written with #. */
+const WEB=document.documentElement.dataset.page!==undefined,KEYS=['home','rambam',...ALL.map(x=>id(x[0])),'maamarim',...years.map(yid),...CH.map(x=>mid(x[0])),'sichos',...chs.map(cid),'seforim','gemara','about','ask'];
+const pathOf=h=>h=='home'?'/':'/'+h.replace(/^rambam-/,'rambam/').replace('year-other','maamarim/year-not-listed').replace(/^year-/,'maamarim/').replace(/^melukat-/,'maamarim/melukat-').replace(/^sichos-/,'sichos/chelek-').replace(/^gemara$/,'gemara-halacha')+'/';
+const keyAt=p=>KEYS.find(k=>pathOf(k)==p.replace(/(index\.html)?$/,'').replace(/\/*$/,'/')),here=()=>WEB?keyAt(location.pathname)||'home':location.hash.slice(1)||'home';
+const keyA=a=>WEB&&!/^#/.test(a.getAttribute('href'))?keyAt(a.pathname):a.hash.slice(1);
+const real=()=>{if(WEB)document.querySelectorAll('a[href^="#"]').forEach(a=>a.setAttribute('href',pathOf(a.getAttribute('href').slice(1))))};
+/* ---------- What each page says about itself ----------
+   t: the title in Google, d: the line under it in Google, h and p: the words at the bottom of the page. All of it follows the lists above. */
+const listed=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' and '+l.at(-1),RP='Rabbi Moshe Perlstein',DEAN=RP+', dean of the Lubavitch Mesivta of Chicago';
+const hil=s=>[...new Set(of(s).map(r=>r[1]))].map(n=>[n,SFH[SFI[n]],SFN[SFI[n]]]);
+const civil=y=>{const a=+y-3761;return a+'\u2013'+String(a+1).slice(2)};
+function says(h){
+ const n=R.length+M.length+G.length+LS.length,s=ALL.find(x=>id(x[0])==h),y=years.find(x=>yid(x)==h),z=CH.find(x=>mid(x[0])==h),c=chs.find(x=>cid(x)==h);
+ const inside='Each maamar is learned inside, closely following the text, with English translation and explanation.';
+ if(h=='rambam')return{t:'Rambam Shiurim in Depth: Mishneh Torah Audio Classes',d:`${R.length} free classes on the Rambam's Mishneh Torah by ${RP}, by sefer and perek, with the text in Hebrew and English.`,h:'About the Rambam classes',p:[`These are ${R.length} in-depth shiurim, Rambam b'Iyun, on Mishneh Torah (משנה תורה), the Rambam's code of Torah law. The Rambam is also known as Maimonides. ${DEAN}, takes up a question that comes out of the Rambam's ruling and works through it.`,'The classes are set out by sefer, halachos and perek, and the words of the Rambam open beside the recording in Hebrew and English. For daily Rambam, one perek or three perakim a day, the front page shows the class closest to today\u2019s chapters.']};
+ if(s&&s[0]=='Introduction')return{t:'Introduction to the Rambam: Counting the Mitzvos',d:`Audio classes by ${RP} on the Rambam's introduction to Mishneh Torah and his count of the mitzvos.`,h:'About these classes',p:[`Before the fourteen sefarim of Mishneh Torah, the Rambam (Maimonides) lists the 613 mitzvos. These classes by ${DEAN}, take up questions on that list.`]};
+ if(s){const l=hil(s[0]),k=of(s[0]).length;return{t:`Rambam, Sefer ${s[0]} (${s[1]}): Audio Shiurim`,d:`${num(k,'free class','free classes')} by ${RP} on Sefer ${s[0]} of the Rambam's Mishneh Torah: ${listed(l.map(x=>x[0]))}.`,h:'About Sefer '+s[0],p:[`Sefer ${s[0]} (ספר ${s[1]}) is one of the fourteen sefarim of the Rambam's Mishneh Torah. The ${num(k)} here, by ${DEAN}, ${k==1?'is':'are'} on these halachos:`],l:l.map(([a,b,c])=>`${a} (הלכות ${b}), ${c}`)}}
+ if(h=='maamarim')return{t:'Maamarim in English: Audio Shiurim in Chassidus',d:`${M.length} maamarim of Chabad Chassidus, learned inside with English translation and explanation by ${RP}. Free to hear, by year and by Melukat.`,h:'About the maamarim',p:[`A maamar is a discourse of Chassidus (also spelled Chasidus, Hasidus or Chassidut). There are ${M.length} here, nearly all of them of the Lubavitcher Rebbe, from the daily shiur that ${DEAN}, has given for over 25 years.`,inside+' They are set out by the year they were said, and by chelek for those in Sefer Hamaamorim Melukat.']};
+ if(z)return{t:`Maamarim Melukat, Chelek ${z[1]} (Volume ${z[0]}): Audio Shiurim`,d:`${mms(inC(z[0]).length)} from Sefer Hamaamorim Melukat, chelek ${z[1]}, learned in English by ${RP}.`,h:'About Melukat, Chelek '+z[1],p:[`Sefer Hamaamorim Melukat (מאמרים מלוקט) holds the maamarim the Lubavitcher Rebbe edited himself. ${inside} The shiurim are by ${DEAN}.`]};
+ if(y=='Other')return{t:'More Maamarim: Audio Shiurim in Chassidus',d:`Maamarim of Chassidus learned in English by ${RP}, where the recording does not name the year.`,h:'About these maamarim',p:[`These recordings do not name the year the maamar was said. ${inside} The shiurim are by ${DEAN}.`]};
+ if(y){const l=inY(y).map(m=>m[2].replace(/ \(series \d\)$/,''));return{t:`Maamarim of ${y} (${civil(y)}): Audio Shiurim`,d:`${mms(l.length)} of Chabad Chassidus from ${y} (${civil(y)}), learned in English by ${RP}: ${[...new Set(l)].slice(0,4).join('; ')}${l.length>4?' and more':''}.`,h:'About the maamarim of '+y,p:[`${l.length==1?'This maamar of Chabad Chassidus is':'These maamarim of Chabad Chassidus are'} from the year ${y} (${civil(y)}). ${inside} The shiurim are by ${DEAN}.`]}}
+ if(h=='sichos')return{t:'Likkutei Sichos in English: Shiurim in Depth',d:`${LS.length} free in-depth classes on the Rebbe's Likkutei Sichos by ${RP}, by chelek and by parsha.`,h:'About the sichos',p:[`Likkutei Sichos (לקוטי שיחות, also spelled Likutei Sichot) is the main collection of the Lubavitcher Rebbe's edited talks, most of them on the weekly parsha and the Yomim Tovim. These ${LS.length} shiurim by ${DEAN}, go through a sicha in depth, in English.`,'You can choose a sicha by chelek or by parsha, and the text of the sicha opens beside the class.']};
+ if(c){const l=LS.filter(x=>x[0]==c),nm=[...new Set(l.map(x=>x[1]))];return{t:`Likkutei Sichos, Chelek ${c} (Volume ${c}): ${nm.slice(0,3).join(', ')}`,d:`${num(l.length,'in-depth class','in-depth classes')} on Likkutei Sichos, chelek ${c}, by ${RP}: ${listed(nm)}.`,h:'About Likkutei Sichos, Chelek '+c,p:[`${l.length==1?'This class is':'These classes are'} on the Lubavitcher Rebbe's Likkutei Sichos (לקוטי שיחות), chelek ${c}, on ${listed(nm)}. ${DEAN}, learns the sicha in depth, in English.`]}}
+ if(h=='gemara')return{t:'Gemara and Halacha Shiurim',d:`In-depth audio classes on Gemara and halacha by ${RP}: ${G.map(g=>g[0]).slice(0,3).join('; ')} and more.`,h:'About these classes',p:[`Shiurim by ${DEAN}, on sugyos in the Gemara (Talmud) and on ideas that run through halacha.`]};
+ if(h=='seforim')return{t:'Beis HaMelech on the Rambam: Sefarim by '+RP,d:`The sefarim Beis HaMelech (בית המלך) on the Rambam, by ${DEAN}.`};
+ if(h=='about')return{t:RP+' of Chicago',d:`${RP} is founder and dean of the Lubavitch Mesivta of Chicago, Yeshivas Ohr Eliyahu, and author of Beis HaMelech on the Rambam.`};
+ if(h=='ask')return{t:'Ask the Rav a Question',d:`Send a question to ${DEAN}.`};
+ return{t:'Torah Classes on Rambam, Chassidus and Sichos',d:`${n} free Torah classes by ${RP} of Chicago: Rambam in depth, daily Rambam, maamarim, Likkutei Sichos, Gemara and halacha. Listen online, in English.`,h:'About these classes',p:[`Beis HaMelech is a free library of ${n} Torah classes (shiurim) by ${DEAN}. The classes are in English, and you can listen online without signing up.`,`There are ${R.length} classes on the Rambam's Mishneh Torah, covering all fourteen sefarim, ${M.length} maamarim of Chassidus, ${LS.length} shiurim on the Rebbe's Likkutei Sichos, and classes on Gemara and halacha. Many can also be watched on video. If you learn daily Rambam, one perek or three perakim a day, the class closest to today\u2019s chapters is at the top of this page.`]};
+}
+const about=h=>{const x=says(h);return x.p?`<section class="sec wd"><h2>${e(x.h)}</h2><div>${x.p.map(p=>`<p>${e(p)}</p>`).join('')}${x.l?`<ul>${x.l.map(l=>`<li>${e(l)}</li>`).join('')}</ul>`:''}</div></section>`:''};
 /* ---------- Automatic thumbnails ----------
    thumb() needs only words. It picks a drawing from the topic and a color set from the text,
    so any class added to the lists above gets its own thumbnail with no extra work.
@@ -1289,17 +1326,18 @@ addEventListener('pointerup',drop);addEventListener('pointercancel',drop);addEve
 $('band').addEventListener('click',v=>{if(dragged){v.preventDefault();v.stopImmediatePropagation();dragged=0}},true);
 $('band').addEventListener('dragstart',v=>{if(v.target.closest('#scr'))v.preventDefault()});
 // Left open overnight, the band moves to the new day
+globalThis.BH={KEYS,pathOf,says,show};
 setInterval(()=>{if(today0()!=bandDay){band();show()}},6e4);
 // Front page
 const homeV=()=>'<div class="home">'+sec('Browse by subject','',tile('rambam','books','Rambam',num(R.length)+' by sefer')+tile('maamarim','falls','Maamarim',mms(M.length)+' by year')+tile('sichos','mic','Sichos','Likkutei Sichos by chelek')+tile('seforim','torah','Seforim',SEFORIM.length?num(SEFORIM.length,'sefer','seforim'):'Coming soon')+tile('gemara','daf','Gemara &amp; Halacha',num(G.length))+tile('ask','ask','Ask the Rav','Send a question'),'tl f')
 +sec('Rambam by sefer','<a href="#rambam">Open Rambam</a>',sef(),'tl sv')
 +sec('Maamarim by year','<a href="#maamarim">Open maamarim</a>',chips(yl(years.filter(y=>y!='Other')),'','big'),'')
 +sec('Sichos by chelek','<a href="#sichos">Open sichos</a>',chips(sCH(),'','big wide'),'')
-+`<section class="askb sec"><div><h2>Have a question for the Rav?</h2><p>Write it here and send it to Rabbi Perlstein by email.</p></div><a class="pill" href="#ask">Ask the Rav</a></section></div>`;
++about('home')+`<section class="askb sec"><div><h2>Have a question for the Rav?</h2><p>Write it here and send it to Rabbi Perlstein by email.</p></div><a class="pill" href="#ask">Ask the Rav</a></section></div>`;
 const io='IntersectionObserver' in window?new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px 40px 0px'}):null;
 const reveal=()=>document.querySelectorAll('.rv:not(.in)').forEach(x=>io?io.observe(x):x.classList.add('in'));
 function show(top){
- const h=location.hash.slice(1)||'home',q=$('q').value.toLowerCase().trim().split(/\s+/).filter(Boolean);let v='',t='';
+ const h=here(),q=$('q').value.toLowerCase().trim().split(/\s+/).filter(Boolean);let v='',t='';
  const s=ALL.find(x=>id(x[0])==h),y=years.find(x=>yid(x)==h),z=CH.find(x=>mid(x[0])==h),sc=chs.find(n=>cid(n)==h),ask=h=='ask'&&!q.length,H=(t,p='',c='')=>`<header class="pg">${c}<h1 class="pt1">${t}</h1>${p?`<p class="lead">${p}</p>`:''}</header>`,C=(h,t)=>`<p class="crumb"><a href="#${h}">${t}</a></p>`;
  if(q.length){t='Search';const f=a=>q.every(w=>a.join(' ').toLowerCase().includes(w)),r=R.filter(x=>f([...x,'rambam '+Object.fromEntries(ALL)[x[0]]])),m=M.filter(x=>f([x[0],x[2],x[3],'maamar'])),g=G.filter(f),l=LS.filter(x=>f(['likkutei sichos sicha chelek '+x[0]+' '+x[1]+(x[2]?' sicha '+x[2]:'')])),n=r.length+m.length+g.length+l.length;
   v=H('Search',n?num(n,'result','results'):'Nothing found. Try another spelling, such as Shabbat for Shabbos.')+(m.length?sec('Maamarim','',m.map(x=>rc(mRec(x))).join('')):'')+(l.length?sec('Sichos','',l.map(x=>rc(sRec(x))).join('')):'')+(g.length?sec('Gemara &amp; Halacha','',g.map(x=>rc(gRec(x))).join('')):'')+(r.length?sec('Rambam','',r.map(x=>rc(rRec(x))).join('')):'')}
@@ -1311,12 +1349,12 @@ function show(top){
  else if(h=='sichos'){t='Sichos';v=H('Sichos','Shiurim in depth on Likkutei Sichos. Choose a chelek.')+`<div class="tl sv ch lsk" style="margin-top:34px">${chs.map(n=>`<a class="t rv" href="#${cid(n)}"><i lang="he">${HL(n)}</i><b>Chelek ${n}</b></a>`).join('')}</div>`+SB.map(([n,a,b])=>[n,LS.filter(x=>byP(x)>=a&&byP(x)<b).sort((x,y)=>byP(x)-byP(y)||x[0]-y[0])]).filter(x=>x[1].length).map(([n,l])=>sec(n,'',l.map(x=>rc(sRec(x))).join(''))).join('')}
  else if(sc){t='Likkutei Sichos, Chelek '+sc;v=H('Chelek '+sc,'Likkutei Sichos',C('sichos','Sichos'))+`<div style="margin-top:30px">${chips(sCH(),h,'menu m4')}</div><div class="g sec">${LS.filter(x=>x[0]==sc).map(x=>rc(sRec(x))).join('')}</div>`}
  else if(h=='about'){t='About the Rav';v=H('About the Rav','')+`<div class="abt"><img class="abp" src="${AUTHOR_PHOTO}" width="483" height="456" alt="Rabbi Moshe Binyomin Perlstein speaking at a podium">${AUTHOR.map(p=>`${/Beis HaMelech/.test(p)?`<a class="abk" href="#seforim" aria-label="Beis HaMelech, open Seforim"><img src="${SEFER_PHOTO}" width="568" height="860" alt="The sefer Beis HaMelech on Sefer HaMadda"></a>`:''}<p>${e(p)}</p>`).join('')}</div>`}
- else if(h=='seforim'){t='Seforim';v=H('Seforim','The writings of Rabbi Moshe Perlstein.')+(SEFORIM.length?`<div class="tl f" style="margin-top:34px">${SEFORIM.map(([n,f,d])=>`<a class="t rv" href="${e(encodeURI(f))}" target="_blank" rel="noopener">${icon('book')}<b>${e(n)}</b><span>${e(d||'Open the PDF')}</span></a>`).join('')}</div>`:`<section class="askb cs"><div><h2>Coming soon</h2><p>His seforim will be here to open and read.</p></div><img src="${SEFER_PHOTO}" width="568" height="860" alt="The sefer Beis HaMelech on Sefer HaMadda"></section>`)}
+ else if(h=='seforim'){t='Seforim';v=H('Seforim','The writings of Rabbi Moshe Perlstein.')+(SEFORIM.length?`<div class="tl f" style="margin-top:34px">${SEFORIM.map(([n,f,d])=>`<a class="t rv" href="${e((WEB?'/':'')+encodeURI(f))}" target="_blank" rel="noopener">${icon('book')}<b>${e(n)}</b><span>${e(d||'Open the PDF')}</span></a>`).join('')}</div>`:`<section class="askb cs"><div><h2>Coming soon</h2><p>His seforim will be here to open and read.</p></div><img src="${SEFER_PHOTO}" width="568" height="860" alt="The sefer Beis HaMelech on Sefer HaMadda"></section>`)}
  else if(h=='gemara'){t='Gemara & Halacha';v=H('Gemara &amp; Halacha','Shiurim on the Gemara and on ideas in halacha.')+`<div class="sec">${rc(gRec(G[0]),1)}<div class="g">${G.slice(1).map(g=>rc(gRec(g))).join('')}</div></div>`}
  else if(!ask)v=homeV();
  const root=q.length?'':ask?'ask':s?'rambam':y||z?'maamarim':sc?'sichos':h;
- document.querySelectorAll('#nav a').forEach(a=>a.hash=='#'+root?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- const hm=!q.length&&!ask&&!s&&!y&&!z&&!sc&&!['rambam','maamarim','sichos','seforim','gemara','about'].includes(h);$('band').hidden=!hm;if(hm){if($('band').firstChild)place();else band()}$('askpage').hidden=!ask;$('view').innerHTML=ask?'':v;document.title=(ask?'Ask the Rav | ':t?t+' | ':'')+'Beis HaMelech';if(top)scrollTo(0,0);mark();reveal();
+ document.querySelectorAll('#nav a').forEach(a=>keyA(a)==root?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ const hm=!q.length&&!ask&&!s&&!y&&!z&&!sc&&!['rambam','maamarim','sichos','seforim','gemara','about'].includes(h);$('band').hidden=!hm;if(hm){if(bandDay)place();else band()}$('askpage').hidden=!ask;$('view').innerHTML=ask?'':v+(hm||q.length?'':about(h));real();document.title=(q.length?'Search':says(h).t)+' | Beis HaMelech';if(top)scrollTo(0,0);mark();reveal();
 }
 const mark=()=>document.querySelectorAll('.c[data-r],.sl li [data-r]').forEach(b=>{const y=!!cur&&reg[b.dataset.r].k==cur.k;b.classList.toggle('on',y);b.classList.toggle('pl',y&&!em()&&!au.paused)});
 // The side menu and the search field on phones
@@ -1327,7 +1365,11 @@ $('sb').onclick=()=>{const v=!document.querySelector('.top').classList.contains(
 addEventListener('keydown',v=>{if(v.key=='Escape'&&root.classList.contains('mo')){v.stopImmediatePropagation();menu(false)}else if(v.key=='Tab'&&root.classList.contains('mo')){const a=[$('nx'),...$('nav').querySelectorAll('a')],k=a.indexOf(document.activeElement);if(v.shiftKey?k<=0:k==a.length-1){v.preventDefault();a[v.shiftKey?a.length-1:0].focus()}}},true);
 let sx=0,sy=0;$('nav').addEventListener('touchstart',v=>{sx=v.touches[0].clientX;sy=v.touches[0].clientY},{passive:true});$('nav').addEventListener('touchend',v=>{const t=v.changedTouches[0];if(t.clientX-sx>60&&Math.abs(t.clientY-sy)<50)menu(false)},{passive:true});
 matchMedia('(min-width:1181px)').addEventListener('change',v=>{if(v.matches)menu(false)});
-addEventListener('hashchange',()=>{find(false);openT(false);$('q').value='';show(1)});$('q').addEventListener('input',()=>show());
+const moved=()=>{find(false);openT(false);$('q').value='';show(1)},old=()=>{const h=location.hash.slice(1);if(WEB&&h&&KEYS.includes(h))history.replaceState(null,'',pathOf(h))};old();
+addEventListener('hashchange',()=>{old();moved()});if(WEB)addEventListener('popstate',()=>{if(!location.hash)moved()});
+// Going from page to page keeps the recording playing
+if(WEB)document.addEventListener('click',v=>{const a=v.target.closest('a[href]');if(!a||v.defaultPrevented||v.button||v.metaKey||v.ctrlKey||v.shiftKey||v.altKey||a.target||a.origin!=location.origin||a.hash)return;const k=keyAt(a.pathname);if(!k)return;v.preventDefault();if(a.pathname!=location.pathname)history.pushState(null,'',a.pathname);moved()});
+$('q').addEventListener('input',()=>show());
 // Player: one audio element for podcast and Project Melukat classes, so parts follow on without a break.
 // Chabad.org classes use Chabad.org's own embedded player, set to start by itself.
 const SQ='https://static1.squarespace.com/static/6461a0cf0cf1867946cc4ced/t/',MEL={melukat1:SQ+'65fae7504fded452b02e293f/1710942127314/Pt.+1+-+R_+Moshe+Perlstein+-+Vayishlach+Yehoshua+5736.m4a',melukat2:SQ+'65fae76e9b60e47885e82646/1710942127319/Pt.+2+-+R_+Moshe+Perlstein+-+Vayishlach+Yehoshua+5736.m4a'};
@@ -1501,7 +1543,7 @@ const seg=(l,c,n)=>`<div class="seg" role="group" aria-label="${n}">${l.map(([k,
 const head=(t,s,x,u)=>{$('rdh').innerHTML=`<div class="ti"><b>${t}</b>${s?`<span>${s}</span>`:''}</div>${x}<a class="nw" href="${e(u)}" target="_blank" rel="noopener">Open in new tab</a>`};
 async function draw(top){
  const n=++job,x=cx,b=$('rdb');if(!x)return;rd.dataset.v=x.t=='m'?'m':'s';b.style.setProperty('--fs',FS());
- if(x.t=='m'){const it=x.x[vw]||x.x[0],own=/\.pdf$/i.test(it),[id,p]=own?['','']:it.split(' '),ph=matchMedia('(max-width:860px)').matches||navigator.pdfViewerEnabled===false,pdf=own?encodeURI(it):'https://www.chabad.org/media/pdf/'+p+'.pdf',page='https://www.chabad.org/torah-texts/'+id,k=own?'pdf':ph||!p?'web':store('mview')||'pdf';
+ if(x.t=='m'){const it=x.x[vw]||x.x[0],own=/\.pdf$/i.test(it),[id,p]=own?['','']:it.split(' '),ph=matchMedia('(max-width:860px)').matches||navigator.pdfViewerEnabled===false,pdf=own?(WEB?'/':'')+encodeURI(it):'https://www.chabad.org/media/pdf/'+p+'.pdf',page='https://www.chabad.org/torah-texts/'+id,k=own?'pdf':ph||!p?'web':store('mview')||'pdf';
   head(e(x.en),own?'':'Text from Chabad.org',(x.x.length>1?seg(x.x.map((_,i)=>[i,'Text '+(i+1)]),['w',vw],'Which text'):'')+(own||!p?'':ph?`<a class="nw pd" href="${pdf}" target="_blank" rel="noopener">PDF</a>`:seg([['pdf','PDF'],['web','Web page']],['k',k],'View')),k=='pdf'?pdf:page);
   const f=document.createElement('iframe');f.title='Text of '+x.en;f.src=k=='pdf'?pdf+'#view=FitH&navpanes=0':page;b.replaceChildren(f);return}
  const lg=SV(),ctl=seg([['he','עברית'],['en','English'],['both','Both']],['l',lg],'Language')+`<div class="seg sz" role="group" aria-label="Letter size"><button data-z="-1" aria-label="Smaller letters">A&minus;</button><button data-z="1" aria-label="Larger letters">A+</button></div>`;
@@ -1545,21 +1587,21 @@ const solid=()=>document.body.classList.toggle('dn',scrollY>40);addEventListener
 $('band').addEventListener('click',v=>{if(v.target.closest('[data-go]'))scrollTo({top:$('scr').getBoundingClientRect().top+scrollY-document.querySelector('.top').offsetHeight+1,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})});
 // Hovering over a category in the top bar opens a wide menu with everything inside it
 {const mg=$('mega'),nav=$('nav'),bar=document.querySelector('.top'),wideBar=matchMedia('(min-width:1181px)');let now='',tm=0;
-const ln=(h,x)=>`<a href="#${h}"${'#'+h==location.hash?' aria-current="page"':''}>${x}</a>`,box=(t,h,all,b)=>`<div class="w"><div><h2>${t}</h2><a class="all" href="#${h}">${all}</a></div><div>${b}</div></div>`;
+const ln=(h,x)=>`<a href="#${h}"${h==here()?' aria-current="page"':''}>${x}</a>`,box=(t,h,all,b)=>`<div class="w"><div><h2>${t}</h2><a class="all" href="#${h}">${all}</a></div><div>${b}</div></div>`;
 const MENU={
 rambam:()=>box('Rambam','rambam','All of Rambam',`<div class="mgi">${ALL.map(([n])=>ln(id(n),`${icon(SECT[n])}<span>${n}<small>${num(of(n).length)}</small></span>`)).join('')}</div>`),
 maamarim:()=>box('Maamarim','maamarim','All maamarim',`<h3>By year</h3><div class="mgi c8">${years.map(y=>ln(yid(y),y)).join('')}</div><h3>Maamarim Melukat</h3><div class="mgi c4">${CH.map(([n,t,l])=>ln(mid(n),`<i lang="he">${l}</i><span>Chelek ${t}<small>${mms(inC(n).length)}</small></span>`)).join('')}</div>`),
 sichos:()=>box('Sichos','sichos','All sichos',`<h3>Likkutei Sichos</h3><div class="mgi sm">${sCH().map(([h,t])=>ln(h,t)).join('')}</div>`),
 gemara:()=>box('Gemara &amp; Halacha','gemara','All of Gemara &amp; Halacha',[['Gemara',1],['Halacha',0]].map(([t,k])=>[t,G.filter(g=>!!g[3]==!!k)]).filter(x=>x[1].length).map(([t,l])=>`<h3>${t}</h3><div class="mgi c2">${l.map(g=>ln('gemara',`<span>${e(gRec(g).h)}${gRec(g).s?`<small>${e(gRec(g).s)}</small>`:''}</span>`).replace(' aria-current="page"','')).join('')}</div>`).join(''))};
-const links=[...nav.querySelectorAll('a')].filter(a=>MENU[a.hash.slice(1)]);
-const open=k=>{clearTimeout(tm);if(now==k)return;now=k;links.forEach(a=>a.setAttribute('aria-expanded',a.hash=='#'+k));bar.classList.toggle('op',!!k);mg.classList.toggle('on',!!k);if(k){mg.innerHTML=MENU[k]();mg.setAttribute('aria-label',k);mg.scrollTop=0}},soonTo=(k,ms)=>{clearTimeout(tm);tm=setTimeout(()=>open(k),ms)};
+const links=[...nav.querySelectorAll('a')].filter(a=>MENU[keyA(a)]);
+const open=k=>{clearTimeout(tm);if(now==k)return;now=k;links.forEach(a=>a.setAttribute('aria-expanded',keyA(a)==k));bar.classList.toggle('op',!!k);mg.classList.toggle('on',!!k);if(k){mg.innerHTML=MENU[k]();real();mg.setAttribute('aria-label',k);mg.scrollTop=0}},soonTo=(k,ms)=>{clearTimeout(tm);tm=setTimeout(()=>open(k),ms)};
 links.forEach(a=>{a.setAttribute('aria-expanded','false');a.setAttribute('aria-controls','mega')});
-nav.querySelectorAll('a').forEach(a=>a.addEventListener('pointerenter',v=>{if(v.pointerType=='mouse'&&wideBar.matches)soonTo(links.includes(a)?a.hash.slice(1):'',now?130:90)}));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('pointerenter',v=>{if(v.pointerType=='mouse'&&wideBar.matches)soonTo(links.includes(a)?keyA(a):'',now?130:90)}));
 mg.addEventListener('pointerenter',()=>clearTimeout(tm));bar.addEventListener('pointerleave',v=>{if(v.pointerType=='mouse')soonTo('',220)});
 bar.addEventListener('click',v=>{if(v.target.closest('a'))open('')});$('q').addEventListener('focus',()=>open(''));wideBar.addEventListener('change',()=>open(''));addEventListener('hashchange',()=>open(''));
 // With the keyboard: the down arrow opens it, Escape closes it
-nav.addEventListener('keydown',v=>{const a=v.target.closest('a');if(v.key=='ArrowDown'&&wideBar.matches&&links.includes(a)){v.preventDefault();open(a.hash.slice(1));mg.querySelector('a').focus()}});
-addEventListener('keydown',v=>{if(v.key=='Escape'&&now){const a=links.find(x=>x.hash=='#'+now),f=mg.contains(document.activeElement);v.stopImmediatePropagation();open('');if(f)a.focus()}},true);
+nav.addEventListener('keydown',v=>{const a=v.target.closest('a');if(v.key=='ArrowDown'&&wideBar.matches&&links.includes(a)){v.preventDefault();open(keyA(a));mg.querySelector('a').focus()}});
+addEventListener('keydown',v=>{if(v.key=='Escape'&&now){const a=links.find(x=>keyA(x)==now),f=mg.contains(document.activeElement);v.stopImmediatePropagation();open('');if(f)a.focus()}},true);
 bar.addEventListener('focusout',v=>{if(now&&v.relatedTarget&&!bar.contains(v.relatedTarget))open('')})}
 }</script>
 </body></html>

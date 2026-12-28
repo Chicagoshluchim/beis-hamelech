@@ -23,6 +23,16 @@ Every three hours GitHub looks for new classes:
 `UPDATES.md` lists what was added. When a title is unclear, the class still goes up, and GitHub opens an issue asking you to check it.
 If a source cannot be reached, the site stays as it is and GitHub sends an email, at most about once a day.
 
+## Being found on Google and by AI assistants
+
+`site/index.html` is the one file to edit. Each time the website is published, `updater/pages.mjs` makes a real page out of every part of it, such as `/rambam/madda/` and `/sichos/chelek-15/`, with its own title and its words already inside. New classes, years and chelakim get their pages by themselves. It also writes the list of pages for search engines (`sitemap.xml`), `robots.txt` and `llms.txt`, and `updater/announce.mjs` tells Bing when something is new.
+
+- **Links inside `site/index.html`** are still written with `#`, for example `#rambam-madda`. They become real addresses by themselves, and old `#` links keep working.
+- **The titles and descriptions Google shows**, and the words at the bottom of each page, are in `says` in `site/index.html`.
+- **To see the finished website on a computer:** run `node updater/pages.mjs` (it needs Chrome), then open the folder `public` with a local web server.
+
+If a page cannot be made, nothing is published, the website stays as it was, and GitHub sends an email.
+
 ## Changing things by hand
 
 - **Fix a name or a year:** edit the line in `site/index.html`. The updater leaves it that way.

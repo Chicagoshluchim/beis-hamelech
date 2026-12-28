@@ -44,13 +44,19 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if [ -f "$RUNNER_TEMP/check.md" ]; then gh issue create --title "Please check a new class" --body-file "$RUNNER_TEMP/check.md" --assignee "$GITHUB_REPOSITORY_OWNER" || true; fi
+      - name: Make a real page of every subject, sefer, year and chelek
+        run: node updater/pages.mjs
       - name: Prepare the website
         uses: actions/upload-pages-artifact@v5
         with:
-          path: site
+          path: public
       - name: Publish the website
         id: pages
         uses: actions/deploy-pages@v5
+      - name: Tell Bing and the search engines that share its list what is new
+        if: github.event_name == 'push' || steps.look.outputs.changed == 'true'
+        continue-on-error: true
+        run: node updater/announce.mjs
       - name: Report a source that could not be reached
         if: steps.look.outcome == 'failure'
         run: echo "See the step 'Look for new classes' above." && exit 1
