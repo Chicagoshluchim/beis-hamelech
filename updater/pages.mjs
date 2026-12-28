@@ -19,11 +19,11 @@ put('look.css',css);put('site.js',js);
 const shell=src.replace(/<style>[\s\S]*?<\/style>\n?/g,'').replace(/<script>[\s\S]*?<\/script>\n?/g,'')
  .replace(/<title>[\s\S]*?<\/title>\n?/,'').replace(/<meta name="(description|claude:search)"[^>]*>\n?/g,'').replace(/<link rel="icon"[^>]*>\n?/,'')
  .replace('</head>',()=>`<link rel="stylesheet" href="/look.css?v=${v(css)}"><noscript><style>.rv{opacity:1;transform:none}</style></noscript>\n<script src="/site.js?v=${v(js)}" defer></script></head>`);
-for(const x of['<html lang="en">','<div id="view"></div>','<div id="band"></div>','<head>'])need(shell.includes(x),'site/index.html no longer has '+x);
+for(const x of['<html lang="en">','<div id="view"></div>','<div id="wd"></div>','<div id="band"></div>','<head>'])need(shell.includes(x),'site/index.html no longer has '+x);
 
 /* ---------- Opens the page once in Chrome, which GitHub's machines have, and writes down the words of every page ---------- */
 const CHROME=process.env.CHROME||['google-chrome','google-chrome-stable','chromium','chromium-browser'].find(c=>!spawnSync(c,['--version']).error);need(CHROME,'Chrome was not found');
-const reader=`const o={};for(const k of BH.KEYS){history.replaceState(null,'',BH.pathOf(k));BH.show();o[k]={path:BH.pathOf(k),says:BH.says(k),view:document.getElementById('view').innerHTML,band:k=='home'?document.getElementById('band').innerHTML:''}}
+const reader=`const o={};for(const k of BH.KEYS){history.replaceState(null,'',BH.pathOf(k));BH.show();o[k]={path:BH.pathOf(k),says:BH.says(k),view:document.getElementById('view').innerHTML,small:document.getElementById('wd').innerHTML,band:k=='home'?document.getElementById('band').innerHTML:''}}
 const p=document.createElement('pre');p.id='words';p.textContent=btoa(unescape(encodeURIComponent(JSON.stringify(o))));document.body.replaceChildren(p);`;
 const trial=shell.replace('<html lang="en">','<html lang="en" data-page="home">').replace(/<link[^>]*googleapis[^>]*>|<link[^>]*gstatic[^>]*>/g,'').replace('</head>',()=>'<script defer src="/reader.js"></script></head>');
 const server=http.createServer((q,r)=>{const u=q.url.split('?')[0],t=u=='/'?trial:u=='/reader.js'?reader:u=='/site.js'?js:u=='/look.css'?css:null;r.writeHead(t==null?404:200,{'content-type':u=='/'?'text/html; charset=utf-8':/css$/.test(u)?'text/css':'text/javascript; charset=utf-8'});r.end(t??'')});
@@ -65,8 +65,8 @@ ${icon?'<link rel="icon" type="image/png" sizes="192x192" href="/icon.png"><link
   html=html.replace('<div id="band"></div>',()=>`<div id="band">${b.slice(0,i).replace(/(<span class="dt">)[^<]*/,'$1&nbsp;')}</div>`);
  }else html=html.replace('<div id="band"></div>','<div id="band" hidden></div>');
  if(k=='ask')html=html.replace('<section id="askpage" hidden>','<section id="askpage">');else need(view.length>200,'The page '+k+' came out empty');
- html=html.replace('<div id="view"></div>',()=>`<div id="view">${view}</div>`);
- if(!lost){need(!titles.has(full),'Two pages have the same title: '+full);titles.add(full);need(!/undefined|\bNaN\b|\[object/.test(view+x.t+x.d),'The words of '+k+' came out wrong');list.push([k,x,url])}
+ html=html.replace('<div id="view"></div>',()=>`<div id="view">${view}</div>`).replace('<div id="wd"></div>',()=>`<div id="wd">${WORDS[k].small}</div>`);
+ if(!lost){need(!titles.has(full),'Two pages have the same title: '+full);titles.add(full);need(!/undefined|\bNaN\b|\[object/.test(view+WORDS[k].small+x.t+x.d),'The words of '+k+' came out wrong');list.push([k,x,url])}
  put(file,html);
 }
 for(const k of KEYS)make(k,pathOf(k).slice(1)+'index.html');
