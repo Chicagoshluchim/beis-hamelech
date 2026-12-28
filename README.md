@@ -33,6 +33,13 @@ If a source cannot be reached, the site stays as it is and GitHub sends an email
 
 If a page cannot be made, nothing is published, the website stays as it was, and GitHub sends an email.
 
+## Counting visits and plays
+
+The website counts visits, pages and plays with [GoatCounter](https://www.goatcounter.com), without cookies and without anything that says who a visitor is. The address it counts to is `COUNT` in `site/index.html`; while it is empty, nothing is counted. Only whoever signs in to that GoatCounter account sees the numbers.
+
+- Each class is counted under its recording number, so changing its name does not start its count over.
+- To leave your own visits out, open `beishamelech.com/#dont-count-me` once in each browser you use.
+
 ## Changing things by hand
 
 - **Fix a name or a year:** edit the line in `site/index.html`. The updater leaves it that way.

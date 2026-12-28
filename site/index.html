@@ -997,6 +997,9 @@ const VID={
 "34859f7f-f899-43dc-b5fd-112ffc3547da":"eTWWu93ymXE"
 };
 // A class that is only on video has yt: and the video's id in place of its number in the lists above.
+// The number a class is counted under, when its own number has changed since. The updater fills this in
+const SAME={
+};
 // Recordings of new Rambam classes straight from Chabad.org's podcast, until their own page is known
 const LINKS={
 
@@ -1361,11 +1364,27 @@ $('sb').onclick=()=>{const v=!document.querySelector('.top').classList.contains(
 addEventListener('keydown',v=>{if(v.key=='Escape'&&root.classList.contains('mo')){v.stopImmediatePropagation();menu(false)}else if(v.key=='Tab'&&root.classList.contains('mo')){const a=[$('nx'),...$('nav').querySelectorAll('a')],k=a.indexOf(document.activeElement);if(v.shiftKey?k<=0:k==a.length-1){v.preventDefault();a[v.shiftKey?a.length-1:0].focus()}}},true);
 let sx=0,sy=0;$('nav').addEventListener('touchstart',v=>{sx=v.touches[0].clientX;sy=v.touches[0].clientY},{passive:true});$('nav').addEventListener('touchend',v=>{const t=v.changedTouches[0];if(t.clientX-sx>60&&Math.abs(t.clientY-sy)<50)menu(false)},{passive:true});
 matchMedia('(min-width:1181px)').addEventListener('change',v=>{if(v.matches)menu(false)});
-const moved=()=>{find(false);openT(false);$('q').value='';show(1)},old=()=>{const h=location.hash.slice(1);if(WEB&&h&&KEYS.includes(h))history.replaceState(null,'',pathOf(h))};old();
+const moved=()=>{find(false);openT(false);$('q').value='';show(1);opened()},old=()=>{const h=location.hash.slice(1);if(WEB&&h&&KEYS.includes(h))history.replaceState(null,'',pathOf(h))};old();
 addEventListener('hashchange',()=>{old();moved()});if(WEB)addEventListener('popstate',()=>{if(!location.hash)moved()});
 // Going from page to page keeps the recording playing
 if(WEB)document.addEventListener('click',v=>{const a=v.target.closest('a[href]');if(!a||v.defaultPrevented||v.button||v.metaKey||v.ctrlKey||v.shiftKey||v.altKey||a.target||a.origin!=location.origin||a.hash)return;const k=keyAt(a.pathname);if(!k)return;v.preventDefault();if(a.pathname!=location.pathname)history.pushState(null,'',a.pathname);moved()});
 $('q').addEventListener('input',()=>show());
+/* ---------- Counting ----------
+   Counts visits, pages, and how many people play each class, with GoatCounter: no cookies, and nothing that says who a visitor is.
+   Only the owner of the GoatCounter account can see the numbers. While COUNT is empty, nothing is counted.
+   A class is counted under its recording number, so its name can be changed freely. One person counts once in 8 hours.
+   Opening beishamelech.com/#dont-count-me once leaves that browser out; opening it again puts it back. */
+const COUNT=''; // for example https://NAME.goatcounter.com/count
+const counting=!!COUNT&&/^(www\.)?beishamelech\.com$/.test(location.hostname)&&!navigator.webdriver;
+let heard=false,ended=false,page='',visit=0;
+const tell=(p,t,x)=>fetch(COUNT+'?'+new URLSearchParams({p,t,s:screen.width,rnd:Math.random().toString(36).slice(2,7),...x}),{mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{});
+const cameFrom=()=>{const r=document.referrer;try{if(r&&new URL(r).hostname.replace(/^www\./,'')!='beishamelech.com')return r}catch{}return new URLSearchParams(location.search).get('utm_source')||''};
+const count=(p,t,x)=>{if(!counting||store('mine'))return;
+ if(Date.now()-visit>288e5){const r=visit?'':cameFrom();visit=Date.now();tell('visit','Visits to the website',{e:'true',...(r&&{r})})}
+ tell(p,t,x)};
+const opened=()=>{const h=here();if(h!=page){page=h;count(pathOf(h),says(h).t)}};
+const subject=o=>({m:['maamarim','Maamarim'],s:['sichos','Sichos'],h:['gemara-halacha','Gemara and Halacha']})[o.kind]||['rambam','Rambam'];
+const played=(o,how)=>{const[k,n]=subject(o);count(how+'/'+(SAME[o.k]||o.k),n+': '+o.full,{e:'true'});count('subject/'+k+'-'+how,n+', '+how,{e:'true'})};
 // Player: one audio element for podcast and Project Melukat classes, so parts follow on without a break.
 // Chabad.org classes use Chabad.org's own embedded player, set to start by itself.
 const SQ='https://static1.squarespace.com/static/6461a0cf0cf1867946cc4ced/t/',MEL={melukat1:SQ+'65fae7504fded452b02e293f/1710942127314/Pt.+1+-+R_+Moshe+Perlstein+-+Vayishlach+Yehoshua+5736.m4a',melukat2:SQ+'65fae76e9b60e47885e82646/1710942127319/Pt.+2+-+R_+Moshe+Perlstein+-+Vayishlach+Yehoshua+5736.m4a'};
@@ -1385,16 +1404,16 @@ const where=()=>list.findIndex(o=>o.k==cur?.k);
 const step=d=>{if(d<0&&!em()&&au.currentTime>4){au.currentTime=0;return}if(cur.parts[at+d])return go(cur,at+d);const o=list[where()+d];if(o)go(o,d<0?o.parts.length-1:0)};
 // Videos play in a window over the page, from YouTube's own player
 const vd=$('vd');
-function watch(o){const id=vidOf(o),off=location.protocol=='file:'||/claude/i.test(location.hostname+document.referrer);au.pause();$('vh').textContent=o.h;$('vs').textContent=[o.tag,o.s].filter(Boolean).join(', ');$('vy').href='https://www.youtube.com/watch?v='+id;
+function watch(o){const id=vidOf(o),off=location.protocol=='file:'||/claude/i.test(location.hostname+document.referrer);au.pause();played(o,'video');$('vh').textContent=o.h;$('vs').textContent=[o.tag,o.s].filter(Boolean).join(', ');$('vy').href='https://www.youtube.com/watch?v='+id;
  if(off)$('vb').innerHTML='<p>Videos play right here on the real website. In this preview, use the link below.</p>';else{const f=document.createElement('iframe');f.title=o.full;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';$('vb').replaceChildren(f)}
  if(!vd.open)vd.showModal()}
 vd.addEventListener('close',()=>$('vb').replaceChildren());vd.addEventListener('click',v=>{if(v.target==vd||v.target.closest('#vx'))vd.close()});
 function go(o,i,from){
  if(isV(o.k)){watch(o);return}
- if(from)list=from.filter(x=>!isV(x.k));keep();cur=o;at=i;const id=curId(),c=isC(id),many=o.parts.length>1;
+ if(from)list=from.filter(x=>!isV(x.k));keep();cur=o;at=i;heard=ended=false;const id=curId(),c=isC(id),many=o.parts.length>1;
  $('now').textContent=o.h;$('sub').textContent=[many?'Part '+o.parts[i][0]+' of '+o.parts.length:'',o.tag,o.s].filter(Boolean).join(', ');$('dt').innerHTML=thumb(o.th);
  const pl=isL(id);$('cr').hidden=!c&&!LINKS[id]&&!pl;if(!$('cr').hidden){$('cr').href=pl?PLS:c?'https://www.chabad.org/'+id:CHI;$('cr').textContent='Courtesy of '+(pl?'Project Likkutei Sichos':'Chabad.org')}$('no').hidden=true;dk.hidden=false;openS(false);dk.classList.toggle('em',c);dk.classList.remove('er');if(c)dk.classList.remove('full');au.pause();
- if(c){au.removeAttribute('src');home='https://www.chabad.org/multimedia/audio_cdo/aid/'+id;const f=document.createElement('iframe');f.title=o.full;f.allow='autoplay; encrypted-media';f.src='https://embed.chabad.org/multimedia/mediaplayer/embedded/embed.asp?aid='+id+'&autostart=True&height=90&width=100%25&initialHeight=auto&HideVideoInfo=True';const ic=c=>dk.querySelector('.tr [data-c='+c+']').innerHTML;$('pl').innerHTML='<div class="cb"><button data-c="prev" aria-label="Previous class">'+ic('prev')+'</button><div class="cw"></div><button data-c="next" aria-label="Next class">'+ic('next')+'</button></div>';$('pl').querySelector('.cw').append(f);$('pl').querySelector('[data-c=prev]').disabled=where()<1;$('pl').querySelector('[data-c=next]').disabled=!list[where()+1]}
+ if(c){played(o,'audio');au.removeAttribute('src');home='https://www.chabad.org/multimedia/audio_cdo/aid/'+id;const f=document.createElement('iframe');f.title=o.full;f.allow='autoplay; encrypted-media';f.src='https://embed.chabad.org/multimedia/mediaplayer/embedded/embed.asp?aid='+id+'&autostart=True&height=90&width=100%25&initialHeight=auto&HideVideoInfo=True';const ic=c=>dk.querySelector('.tr [data-c='+c+']').innerHTML;$('pl').innerHTML='<div class="cb"><button data-c="prev" aria-label="Previous class">'+ic('prev')+'</button><div class="cw"></div><button data-c="next" aria-label="Next class">'+ic('next')+'</button></div>';$('pl').querySelector('.cw').append(f);$('pl').querySelector('[data-c=prev]').disabled=where()<1;$('pl').querySelector('[data-c=next]').disabled=!list[where()+1]}
  else{$('pl').replaceChildren();home=pl?'https://player.captivate.fm/episode/'+id:LINKS[id]?CHI:MEL[id]||'https://share.transistor.fm/s/'+id.split('/')[0];resume=pos[id]||0;dk.classList.add('wait');const sp=au.playbackRate;au.src=pl?'https://episodes.captivate.fm/episode/'+id+'.mp3':LINKS[id]||MEL[id]||'https://media.transistor.fm/'+id+'.mp3';au.defaultPlaybackRate=au.playbackRate=sp;run()}
  if('mediaSession' in navigator&&!c){navigator.mediaSession.metadata=new MediaMetadata({title:o.h+(many?', part '+o.parts[i][0]:''),artist:'Rabbi Moshe Perlstein',album:'Beis HaMelech'})}
  const w=where();dk.querySelector('[data-c=prev]').disabled=false;dk.querySelector('[data-c=next]').disabled=!o.parts[i+1]&&!list[w+1];if(!$('q2').hidden)queue();paintP();state();follow(o,!!from);$('wv2').hidden=!vidOf(o);
@@ -1414,6 +1433,9 @@ au.addEventListener('loadedmetadata',()=>{if(resume&&resume<au.duration-20)au.cu
 au.addEventListener('waiting',()=>dk.classList.add('wait'));for(const k of['playing','canplay','pause'])au.addEventListener(k,()=>dk.classList.remove('wait'));
 for(const k of['play','pause'])au.addEventListener(k,state);au.addEventListener('pause',keep);au.addEventListener('volumechange',quiet);
 au.addEventListener('error',()=>{if(cur&&!em()&&au.getAttribute('src'))fail()});
+// Counted when the sound really starts, and again as heard to the end at nine tenths. Chabad.org's own player does not tell, so there it counts when opened
+au.addEventListener('playing',()=>{if(cur&&!em()&&!heard){heard=true;played(cur,'audio')}});
+au.addEventListener('timeupdate',()=>{if(cur&&!em()&&!ended&&au.duration&&au.currentTime>au.duration*.9){ended=true;const[k,n]=subject(cur);count('finished/'+k,n+', heard to the end',{e:'true'})}});
 au.addEventListener('ended',()=>{keep();if(cur?.parts[at+1])go(cur,at+1)});addEventListener('pagehide',keep);
 $('sk').addEventListener('input',()=>{drag=1;paintP()});$('sk').addEventListener('change',()=>{drag=0;if(au.duration)au.currentTime=$('sk').value/1000*au.duration});
 $('vo').addEventListener('input',()=>{au.muted=false;au.volume=$('vo').value/100;store('vol',au.volume)});{const v=store('vol');if(typeof v=='number')au.volume=v;quiet()}
@@ -1578,6 +1600,8 @@ if(!RAV_EMAIL){$('send').hidden=true;$('msg').textContent='The Rav\'s email addr
 $('f').addEventListener('submit',v=>{v.preventDefault();if(!RAV_EMAIL||need())return;const a=document.createElement('a');a.href='mailto:'+RAV_EMAIL+'?subject='+encodeURIComponent($('sj').value.trim()||'A question for the Rav')+'&body='+encodeURIComponent(text());a.click();$('msg').textContent='Your email app should open now. Press send there. If it does not open, copy your question and email it to '+RAV_EMAIL+'.'});
 $('copy').addEventListener('click',()=>{if(need())return;navigator.clipboard.writeText(text()).then(()=>$('msg').textContent='Copied.'+(RAV_EMAIL?' Email it to '+RAV_EMAIL+'.':''),()=>$('msg').textContent='Copying did not work. Select the text and copy it.')});
 show();
+const mine=()=>{if(location.hash!='#dont-count-me')return;const v=!store('mine');store('mine',v);alert(v?'Your own visits from this browser will not be counted.':'Your visits from this browser are counted again.')};mine();addEventListener('hashchange',mine);
+if(document.visibilityState=='visible')opened();else document.addEventListener('visibilitychange',opened,{once:true});
 // The top bar turns solid once the page moves, and the button in the opening goes to today's learning
 const solid=()=>document.body.classList.toggle('dn',scrollY>40);addEventListener('scroll',solid,{passive:true});solid();
 $('band').addEventListener('click',v=>{if(v.target.closest('[data-go]'))scrollTo({top:$('scr').getBoundingClientRect().top+scrollY-document.querySelector('.top').offsetHeight+1,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})});

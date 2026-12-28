@@ -34,10 +34,12 @@ const span=n=>{const a=html.match(new RegExp('const '+n+'=([\\[{])\\n')),i=a&&ht
 const read=n=>{const[i,j]=span(n);return new Function('return '+html.slice(i,j))()};
 const js=v=>JSON.stringify(v).replace(/</g,'\\u003c').replace(/\u2028|\u2029/g,' ');
 const write=(n,v)=>{const[i,j]=span(n);html=html.slice(0,i)+(Array.isArray(v)?'[\n'+v.map(js).join(',\n')+'\n]':'{\n'+Object.entries(v).map(([k,x])=>js(k)+':'+js(x)).join(',\n')+'\n}')+html.slice(j)};
-const L={R:read('R'),M:read('M'),G:read('G'),LS:read('LS'),TX:read('TX'),LINKS:read('LINKS')},had={R:L.R.length,M:L.M.length,G:L.G.length,LS:L.LS.length};const was=JSON.stringify(L);
+const L={R:read('R'),M:read('M'),G:read('G'),LS:read('LS'),TX:read('TX'),LINKS:read('LINKS'),SAME:read('SAME')},had={R:L.R.length,M:L.M.length,G:L.G.length,LS:L.LS.length};const was=JSON.stringify(L);
 const st=fs.existsSync(STATE)?JSON.parse(fs.readFileSync(STATE,'utf8')):{};st.media??={};st.rambam??=[];st.pages??=[];const was2=JSON.stringify(st);
 const skip=new Set((fs.existsSync(at('updater/skip.txt'))?fs.readFileSync(at('updater/skip.txt'),'utf8'):'').split('\n').map(l=>l.replace(/#.*/,'').trim()).filter(Boolean));
 const pod=u=>(u.match(/^https:\/\/media\.transistor\.fm\/([0-9a-f]{8}\/[0-9a-f]{8})\.mp3/)||[])[1];
+// Visits are counted by a class's number. When the number changes, its count goes on under the first one
+const renamed=(o,n)=>{if(o!=n){L.SAME[n]=L.SAME[o]||o;delete L.SAME[o]}};
 const parts=m=>m[4].split(' ').map(p=>p.split('='));
 
 /* ---------- Texts of the maamarim ---------- */
@@ -62,7 +64,7 @@ async function maamarim(){
   if(m&&n==1&&parts(m).some(p=>parseInt(p[0])==1)&&!fresh(m,3))m=null; // he started the same maamar over: a new series
   // An episode that carries on the count of the one before it belongs with it, even when the title was typed differently
   if(last&&m!=last&&n>1&&fresh(last,14)&&n==top(last)+1&&(m?top(m)>=n:last[0]==r.year||r.year=='Other'))m=last;
-  if(m){const p=parts(m),k=!n||p.some(q=>parseInt(q[0])==n)?top(m)+1:n;p.push([String(k),id]);p.sort((a,b)=>parseInt(a[0])-parseInt(b[0])||(a[0]>b[0]?1:-1));m[4]=p.map(q=>q.join('=')).join(' ');say(`Maamar: part ${k} added to "${m[2]}, ${m[0]}"`)}
+  if(m){const p=parts(m),k=!n||p.some(q=>parseInt(q[0])==n)?top(m)+1:n;p.push([String(k),id]);p.sort((a,b)=>parseInt(a[0])-parseInt(b[0])||(a[0]>b[0]?1:-1));renamed(parts(m)[0][1],p[0][1]);m[4]=p.map(q=>q.join('=')).join(' ');say(`Maamar: part ${k} added to "${m[2]}, ${m[0]}"`)}
   else{
    let k=r.key;const used=new Set([...L.M.filter(x=>x[0]==r.year).map(x=>x[1]),...Object.keys(L.TX).filter(x=>x.startsWith(r.year+'-')&&!L.M.some(m=>m[0]+'-'+m[1]==x)).map(x=>x.slice(r.year.length+1))]);while(used.has(k))k=String(+k+1).padStart(4,'0');
    const twin=L.M.filter(x=>x[0]==r.year&&x[2].replace(/ \(series \d\)/,'')==r.title).length;
@@ -134,7 +136,7 @@ async function rambamPages(){
   for(const c of listed(await get('https://www.chabad.org'+u,1))){
    if(!RAV.test(c.by)||skip.has(c.aid)||L.R.some(r=>r[3]==c.aid))continue;const x=P.chabad(c.title);if(!x){ask(`A new Chabad.org class could not be placed: "${c.title}" (${c.aid})`);continue}
    const t=L.R.find(r=>r[3].startsWith('cdn:')&&r[1]==x.sec&&r[2]==x.place);
-   if(t){const o=t[3];delete L.LINKS[o];t[3]=c.aid;t[4]=t[4]||c.line;for(const k in st.media)if(st.media[k]==o)st.media[k]=c.aid;say(`${x.sec}, ${x.place} now has its name and Chabad.org's own player`)}
+   if(t){const o=t[3];delete L.LINKS[o];t[3]=c.aid;renamed(o,c.aid);t[4]=t[4]||c.line;for(const k in st.media)if(st.media[k]==o)st.media[k]=c.aid;say(`${x.sec}, ${x.place} now has its name and Chabad.org's own player`)}
    else{L.R.push([x.sefer,x.sec,x.place,c.aid,c.line]);say(`New Rambam class: ${x.sec}, ${x.place}`)}
   }
  }
@@ -167,7 +169,7 @@ if(now!=was){
  const ids=[...L.R.map(r=>r[3]),...L.G.map(g=>g[2]),...L.LS.map(x=>x[3]),...L.M.flatMap(m=>parts(m).map(p=>p[1]))];
  const no=ids.length!=new Set(ids).size?'a recording appears twice':L.R.length<had.R||L.M.length<had.M||L.G.length<had.G||L.LS.length<had.LS?'classes went missing':L.R.some(r=>r[0]!='Introduction'&&!P.ORDER.includes(r[1]))?'a class has no place in the Rambam':'';
  if(no)throw new Error('Nothing was changed on the site, because '+no+'.');
- for(const n of['R','M','G','LS','TX','LINKS'])write(n,L[n]);
+ for(const n of['R','M','G','LS','TX','LINKS','SAME'])write(n,L[n]);
  for(const s of html.matchAll(/<script>([\s\S]*?)<\/script>/g))new Function(s[1]); // the page must still be readable
  fs.writeFileSync(SITE,html);
 }
