@@ -1,5 +1,9 @@
 # What the updater added
 
+**2026-12-28**
+
+- Maamar: part 2 added to "10 Shevat, second maamar, 5727"
+
 **2026-12-27**
 
 - New maamar: "10 Shevat, second maamar", 5727, Toras Menachem, vol. 49, with its text
