@@ -1374,7 +1374,7 @@ $('q').addEventListener('input',()=>show());
    Only the owner of the GoatCounter account can see the numbers. While COUNT is empty, nothing is counted.
    A class is counted under its recording number, so its name can be changed freely. One person counts once in 8 hours.
    Opening beishamelech.com/#dont-count-me once leaves that browser out; opening it again puts it back. */
-const COUNT=''; // for example https://NAME.goatcounter.com/count
+const COUNT='https://beishamelech.goatcounter.com/count';
 const counting=!!COUNT&&/^(www\.)?beishamelech\.com$/.test(location.hostname)&&!navigator.webdriver;
 let heard=false,ended=false,page='',visit=0;
 const tell=(p,t,x)=>fetch(COUNT+'?'+new URLSearchParams({p,t,s:screen.width,rnd:Math.random().toString(36).slice(2,7),...x}),{mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{});
