@@ -463,6 +463,9 @@ footer{border:0}
 .o-cream.hero{background:#FBF6EB!important;color:#2F1C12}.o-cream .dt,.o-cream .tdl span{color:#5E1A24}.o-cream .tdl button,.o-cream .tdl button:last-child{border-color:#2F1C1233}.o-cream :focus-visible{outline-color:#5E1A24}
 body:has(.o-cream):not(.mo):not(.dn) .top:not(.op):not(.so){color:#2F1C12!important}body:has(.o-cream) .top input{border-color:#2F1C1240!important}body:has(.o-cream) .top input::placeholder{color:#66523F!important}body:has(.o-cream) .top nav a:is(:hover,[aria-current]){color:#5E1A24!important}
 body:has(.o-cream) .say{box-shadow:0 -1px 0 #E0D2B6;clip-path:none}
+/* The sefer on the About the Author page: under his photo on a computer, after the text on a phone */
+.abt{grid-template-rows:auto 1fr}.abt>div{grid-column:2;grid-row:1/3}.abt .abk{justify-self:center;display:block}.abt .abk img{width:176px;margin:0;border-radius:0;filter:drop-shadow(-6px 12px 12px #2F1C1240);transition:transform .8s var(--e)}.abk:hover img{transform:translateY(-5px)}
+@media(max-width:860px){.abt{grid-template-rows:none}.abt>div{grid-column:1;grid-row:auto}.abt .abk img{width:168px}}
 </style>
 <script>{
 // Questions from Ask the Rav go to this address.
@@ -1304,7 +1307,7 @@ function show(top){
  else if(y){t=y=='Other'?'Year not listed':y;v=H(t,mms(inY(y).length),C('maamarim','Maamarim'))+`<div style="margin-top:30px">${chips(yl(years),h,'menu m5')}</div><div class="g sec">${inY(y).map(m=>rc(mRec(m))).join('')}</div>`}
  else if(h=='sichos'){t='Sichos';v=H('Sichos','Shiurim in depth on Likkutei Sichos. Choose a chelek.')+`<div class="tl sv ch lsk" style="margin-top:34px">${chs.map(n=>`<a class="t rv" href="#${cid(n)}"><i lang="he">${HL(n)}</i><b>Chelek ${n}</b></a>`).join('')}</div>`+SB.map(([n,a,b])=>[n,LS.filter(x=>byP(x)>=a&&byP(x)<b).sort((x,y)=>byP(x)-byP(y)||x[0]-y[0])]).filter(x=>x[1].length).map(([n,l])=>sec(n,'',l.map(x=>rc(sRec(x))).join(''))).join('')}
  else if(sc){t='Likkutei Sichos, Chelek '+sc;v=H('Chelek '+sc,'Likkutei Sichos',C('sichos','Sichos'))+`<div style="margin-top:30px">${chips(sCH(),h,'menu m4')}</div><div class="g sec">${LS.filter(x=>x[0]==sc).map(x=>rc(sRec(x))).join('')}</div>`}
- else if(h=='about'){t='About the Author';v=H('About the Author','')+`<div class="abt"><img src="${AUTHOR_PHOTO}" width="483" height="456" alt="Rabbi Moshe Binyomin Perlstein speaking at a podium"><div>${AUTHOR.map(p=>`<p>${e(p)}</p>`).join('')}</div></div>`}
+ else if(h=='about'){t='About the Author';v=H('About the Author','')+`<div class="abt"><img src="${AUTHOR_PHOTO}" width="483" height="456" alt="Rabbi Moshe Binyomin Perlstein speaking at a podium"><div>${AUTHOR.map(p=>`<p>${e(p)}</p>`).join('')}</div><a class="abk" href="#seforim" aria-label="Beis HaMelech, open Seforim"><img src="${SEFER_PHOTO}" width="568" height="860" alt="The sefer Beis HaMelech on Sefer HaMadda"></a></div>`}
  else if(h=='seforim'){t='Seforim';v=H('Seforim','The writings of Rabbi Moshe Perlstein.')+(SEFORIM.length?`<div class="tl f" style="margin-top:34px">${SEFORIM.map(([n,f,d])=>`<a class="t rv" href="${e(encodeURI(f))}" target="_blank" rel="noopener">${icon('book')}<b>${e(n)}</b><span>${e(d||'Open the PDF')}</span></a>`).join('')}</div>`:`<section class="askb cs"><div><h2>Coming soon</h2><p>His seforim will be here to open and read.</p></div><img src="${SEFER_PHOTO}" width="568" height="860" alt="The sefer Beis HaMelech on Sefer HaMadda"></section>`)}
  else if(h=='gemara'){t='Gemara & Halacha';v=H('Gemara &amp; Halacha','Shiurim on the Gemara and on ideas in halacha.')+`<div class="sec">${rc(gRec(G[0]),1)}<div class="g">${G.slice(1).map(g=>rc(gRec(g))).join('')}</div></div>`}
  else if(!ask)v=homeV();
