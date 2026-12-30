@@ -1,5 +1,9 @@
 # What the updater added
 
+**2026-12-30**
+
+- Maamar: part 4 added to "10 Shevat, second maamar, 5727"
+
 **2026-12-29**
 
 - Maamar: part 3 added to "10 Shevat, second maamar, 5727"
